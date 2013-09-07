@@ -1,15 +1,15 @@
 ## Server
 ### [Nodes](API Server Nodes)
-- [RED.nodes.Node](API : Server : Nodes#Node) - the super class all Nodes extend.
-  - [node.send(msg)](API : Server : Nodes#Node-send)
-  - [node.receive(msg)](API : Server : Nodes#Node-receive)
-  - [node.close](API : Server : Nodes#Node-close)
-  - [node.log(msg)](API : Server : Nodes#Node-log)
-  - [node.warn(msg)](API : Server : Nodes#Node-warn)
-  - [node.error(msg)](API : Server : Nodes#Node-error)
-- [RED.nodes.createNode(node,definition)](API : Server : Nodes#createNode)
-- [RED.nodes.registerType(type,node)](API : Server : Nodes#registerType)
-- [RED.library.register(type)](API : Server : Nodes#library-register)
+- [RED.nodes.Node](#server-Node) - the super class all Nodes extend.
+  - [node.send(msg)](#server-Node-send)
+  - [node.receive(msg)](#server-Node-receive)
+  - [node.close](#server-Node-close)
+  - [node.log(msg)](#server-Node-log)
+  - [node.warn(msg)](#server-Node-warn)
+  - [node.error(msg)](#server-Node-error)
+- [RED.nodes.createNode(node,definition)](#server-createNode)
+- [RED.nodes.registerType(type,node)](#server-registerType)
+- [RED.library.register(type)](#server-library-register)
 
 ### [Credentials](API/Server/Credentials)
 - RED.nodes.addCredentials(id,credentials)
