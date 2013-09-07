@@ -1,5 +1,5 @@
 ## Server
-### [Nodes](API:Server:Nodes)
+### [Nodes](API Server Nodes)
 - [RED.nodes.Node](API : Server : Nodes#Node) - the super class all Nodes extend.
   - [node.send(msg)](API : Server : Nodes#Node-send)
   - [node.receive(msg)](API : Server : Nodes#Node-receive)
