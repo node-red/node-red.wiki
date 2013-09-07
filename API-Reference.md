@@ -42,7 +42,7 @@
 
 
 
-<a href="wiki-server-Node">#</a> RED.nodes.<b>Node</b>
+<a href="#wiki-server-Node">#</a> RED.nodes.<b>Node</b>
 
 All nodes extend this class. It handles the wiring between nodes and other things. It should not be instantiated directly, rather [RED.nodes.createNode](#server-createNode) should be used.
 
