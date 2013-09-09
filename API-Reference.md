@@ -20,6 +20,9 @@
 - RED.server.app - the Express instance serving the editor UI
 - RED.server.server - the server instance
 
+### Events
+ - [RED.events](#server-events)
+
 ## Client
 
 ### [Nodes](API/Client/Nodes)
@@ -107,3 +110,17 @@ After defining a node's constructor, it needs to be registered with this functio
 
 
 <a name="server-library-register" href="#wiki-server-library-register">#</a> RED.library.<b>register</b>(<i>type</i>)
+
+***
+<a name="server-events" href="#wiki-server-library-register">#</a> RED.<b>events</b>
+
+`RED.events` is an instance of [EventEmitter](http://nodejs.org/api/events.html#events_class_events_eventemitter). It emits the following events:
+
+Event          | Description
+---------------|------------
+nodes-loaded   | Fired when all of the node definitions have been loaded
+nodes-starting | Fired before the flow nodes are created
+nodes-started  | Fired once the flow nodes have been created
+nodes-stopping | Fired when the flow nodes are about to be stopped
+nodes-stopped  | Fired once the flow nodes have stopped
+
