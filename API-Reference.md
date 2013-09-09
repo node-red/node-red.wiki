@@ -124,3 +124,8 @@ nodes-started  | Fired once the flow nodes have been created
 nodes-stopping | Fired when the flow nodes are about to be stopped
 nodes-stopped  | Fired once the flow nodes have stopped
 
+    var events = require("../../red/red");
+    events.on("nodes-started",function() {
+        console.log("All nodes have started");
+    })
+
