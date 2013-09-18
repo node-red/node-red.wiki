@@ -41,7 +41,7 @@ Then copy the following flow and paste it into the Import Nodes dialog
 (*Import From - Clipboard* in the dropdown menu, or Ctrl-I). After clicking
 okay, click in the workspace to place the new nodes.
 
-    [{"id":"12c3cae6.ed3c35","type":"debug","name":"","active":true,"x":561,"y":119,"wires":[]},{"id":"d4b2ed80.2b4d1","type":"rpi-gpio out","name":"","resistor":"no","pin":"11","x":561,"y":59,"wires":[]},{"id":"5e5e53c0.a1a1ac","type":"inject","name":"tick every 1 sec","topic":"","payload":"","repeat":"1","once":false,"x":121,"y":59,"wires":[["63dad785.9c2528"]]},{"id":"63dad785.9c2528","type":"function","name":"Toggle 0/1 on input","func":"\ncontext.state = context.state || 0;\n\n(context.state == 0) ? context.state = 1 : context.state = 0;\nmsg.payload = context.state;\n\nreturn msg;","outputs":1,"x":321,"y":59,"wires":[["12c3cae6.ed3c35","d4b2ed80.2b4d1"]]}]
+    [{"id":"f99ff14c.1ea9a8","type":"function","name":"Toggle 0/1 on input","func":"\ncontext.state = context.state || 0;\n\n(context.state == 0) ? context.state = 1 : context.state = 0;\nmsg.payload = context.state;\n\nreturn msg;","outputs":1,"x":335.1666564941406,"y":165.1666717529297,"wires":[["a76b0a04.1007d","cc847292.685e38"]]},{"id":"a76b0a04.1007d","type":"debug","name":"","active":true,"x":575.1666564941406,"y":225.1666717529297,"wires":[]},{"id":"7adae73d.f84da","type":"inject","name":"tick every 1 sec","topic":"","payload":"","repeat":"1","once":false,"x":135.16665649414062,"y":165.1666717529297,"wires":[["f99ff14c.1ea9a8"]]},{"id":"cc847292.685e38","type":"rpi-gpio out","name":"","pin":"7","x":573.0000190734863,"y":165.00000476837158,"wires":[]}]
 
 Click the deploy button and the flow should start running. The LED should start
 toggling on and off once a second.
