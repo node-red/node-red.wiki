@@ -70,7 +70,7 @@ To get to the terminal type
     screen -r red
 type Ctrl-A-D to detach and leave it running
 
-## Making node-red run forever (on crash or reboot)
+## Making Node-RED run forever (on crash or reboot)
 
 The answer should be daemonise it which could be done as a mod to node-red or by using forever.
 
