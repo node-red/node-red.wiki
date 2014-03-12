@@ -79,3 +79,7 @@ Forever's ability to restart automatically would be useful, especially during de
 I have tried to get forever working in a stable way on pi but have found it erratic.  It did not always daemonise and started throwing stdout onto the console despite the -o or -a switch.  I suspect version incompatibilities although npm does not complain.
 
 If anyone has been successful please update this.
+
+I've been able to create an init script that uses forever to direct stdout and sterr to log files so that I can review them - I've documented this here: http://l0l.org.uk/?p=179. So far we haven't seen any errors relating to the daemonising aspect, although we've only switched to using forever six weeks ago (24/7 usage in an embedded application).
+
+Due to my limited understanding of npm I have been in the habit of running sudo npm update after finishing package installations. I'm not sure if that has actually updated anything or not tbh, nor if this sheds any light on the experiences of others, but including it in case it does.
