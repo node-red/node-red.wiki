@@ -4,4 +4,4 @@ Welcome to the node-red wiki !
 * [[API Reference]]
 
 ### Design Notes
-* [[Status Indicators]]
+* [[Live runtime information]]
