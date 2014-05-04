@@ -4,4 +4,5 @@ Welcome to the node-red wiki !
 * [[API Reference]]
 
 ### Design Notes
+* [[npm installable nodes]]
 * [[Live runtime information]]
