@@ -1,3 +1,5 @@
+**This is a work-in-progress that is out of date - do not use!**
+
 ## Server
 ### Nodes
 - [RED.nodes.Node](#server-Node) - the super class all Nodes extend.
