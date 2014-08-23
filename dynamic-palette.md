@@ -1,1 +1,1 @@
-[moved](Design: dynamic palette)
+:arrow_right: [[Design: dynamic palette]]
