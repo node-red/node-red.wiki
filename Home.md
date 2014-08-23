@@ -10,7 +10,7 @@
 ### Design Notes
 * [[Design: multiuser]]
 * [[Design: subflows]]
-* [[dynamic palette]]
+* [[Design: dynamic palette]]
 * [[Web Nodes outline]]
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
