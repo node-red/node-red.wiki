@@ -57,10 +57,10 @@ An instance of a subflow has the following properties:
 
 It inherits the `name` of the parent subflow.
 
-**Questions:*
+**Questions:**
 
 * how does an instance node identify its parent?
-    * type=subflow:<parent-id>
+    * type=subflow:'parent-id'
     * type=something other than subflow and parent=<parent-id>
 
 
