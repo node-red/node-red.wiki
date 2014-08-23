@@ -1,5 +1,16 @@
+### Architecture
+* [[Architecture Overview]]
+* [[API Reference]] _out of date_
+
+### Development
+* [[Code Standards]]
+* [[Build Process]]
+* [[Node Test Framework]]
+
 ### Design Notes
+* [[Design: multiuser]]
 * [[Design: subflows]]
 * [[dynamic palette]]
+* [[Web Nodes outline]]
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
