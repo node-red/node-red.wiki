@@ -2,6 +2,7 @@
 * [[Architecture Overview]]
 * [[API Reference]] _out of date_
 * [[Definitions]]
+* [[Flow Format]]
 
 ### Development
 * [[Code Standards]]
