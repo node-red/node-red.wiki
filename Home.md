@@ -1,6 +1,7 @@
 ### Architecture
 * [[Architecture Overview]]
 * [[API Reference]] _out of date_
+* [[Definitions]]
 
 ### Development
 * [[Code Standards]]
