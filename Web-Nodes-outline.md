@@ -57,11 +57,13 @@ Could consider adding additional filter options - tag, category, geographic regi
 
 #### Delicious
 
+https://github.com/node-red/node-red-web-nodes/tree/master/delicious
+
 ##### Inputs
 * ...
 
 ##### Outputs
-* Add a bookmark
+* [x] Add a bookmark
 
 ---
 
