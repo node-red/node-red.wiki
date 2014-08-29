@@ -63,11 +63,13 @@ Could consider adding additional filter options - tag, category, geographic regi
 
 #### Flickr
 
+https://github.com/node-red/node-red-web-nodes/tree/master/flickr
+
 ##### Inputs
 * Added a photo (filter by tag etc)
 
 ##### Outputs
-* Upload photo
+* [x] Upload photo
 
 ---
 
