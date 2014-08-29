@@ -7,7 +7,11 @@ Some use HTTP(S) callback for event notification. This will only be possible wit
 ---
 
 #### FourSquare
-Input events require https callback.
+
+**Issues**
+
+* Input events require https callback.
+* Their OAuth authentication implementation requires a predefined callback uri which cannot be overridden by the application. This makes it impossible to create an authentication flow as we've done for twitter/flickr.
 
 ##### Inputs
 * New checkin for the authenticated user
