@@ -1,1 +1,1 @@
-:arrow_right: [[Design: dynamic palette]]
+Moved to: [[Design: dynamic palette]]
