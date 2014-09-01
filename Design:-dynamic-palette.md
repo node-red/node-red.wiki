@@ -58,3 +58,13 @@ To remove a node from the palette:
 
 2. if the request succeeds, it returns the updated node information object.
 3. the request will fail if the request is to disable a node that is currently in use.
+
+---
+
+## ToDo
+
+- [ ] Editor registry of types that is populated with the node list
+- [ ] Update registry in response to `node/enabled`/`node/disabled` events
+- [ ] Remove node from palette on `node/disabled` event
+- [ ] Add node back to palette on `node/enabled` event - definition should already be loaded
+- [ ] Create UI for enabling/disabling nodes
