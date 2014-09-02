@@ -63,8 +63,8 @@ To remove a node from the palette:
 
 ## ToDo
 
-- [ ] Editor registry of types that is populated with the node list
-- [ ] Update registry in response to `node/enabled`/`node/disabled` events
-- [ ] Remove node from palette on `node/disabled` event
-- [ ] Add node back to palette on `node/enabled` event - definition should already be loaded
 - [ ] Create UI for enabling/disabling nodes
+- [x] Editor registry of types that is populated with the node list
+- [x] Update registry in response to `node/enabled`/`node/disabled` events
+- [x] Remove node from palette on `node/disabled` event
+- [x] Add node back to palette on `node/enabled` event - definition should already be loaded
