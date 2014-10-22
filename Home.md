@@ -8,6 +8,7 @@
 * [[Code Standards]]
 * [[Build Process]]
 * [[Node Test Framework]]
+* [[Node msg Conventions]]
 
 ### Design Notes
 * [[Design: multiuser]]
