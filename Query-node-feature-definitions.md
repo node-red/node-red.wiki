@@ -12,6 +12,7 @@ This page defines the features and design conventions that each query node shoul
 * MULTIPLE MESSAGE/CLONING BEHAVIOUR TO BE DEFINED
 
 * Clean up their state upon close <code>node.on("close", function() {}</code>
+* Report errors using <code>node.warn()</code> or <code>node.error()</code> if the external systems are in an unexpected state/behaviour
 
 ### Query nodes COULD:
 * MULTIPLE MESSAGE/CLONING BEHAVIOUR TO BE DEFINED
