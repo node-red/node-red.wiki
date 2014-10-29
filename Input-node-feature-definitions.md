@@ -3,6 +3,7 @@ This page defines the features and design conventions that each input node shoul
 Input nodes MUST:
 
 * Create a new msg JavaScript object for every distinctive output they wish to generate. This is to be achieved for example by:
+
 <code>
                 node.on("input", function(msg) {
                     msg = {};
