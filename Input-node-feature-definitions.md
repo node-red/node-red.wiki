@@ -7,6 +7,6 @@ Input nodes MUST:
 <code>
                 node.on("input", function(msg) {
                     msg = {};
-                    handleInputNodeInput(node, msg);
+                    doSomethingWithMsg(node, msg);
                 });
 </code>
