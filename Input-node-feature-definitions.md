@@ -15,6 +15,7 @@ This page defines the features and design conventions that each input node shoul
 ### Input nodes SHOULD:
 * Have clearly defined behaviour that triggers new msg objects to be sent upon meeting clearly defined conditions
 * If a condition forces the node to send multiple messages, they should all be individual msg objects rather than arrays of information
+ * Clean up their state upon close <code>node.on("close", function() {}</code>
 
 ### Input nodes COULD:
 * Poll at regular intervals to see if msg trigger conditions are met:
