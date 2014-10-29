@@ -8,7 +8,6 @@
 * [[Code Standards]]
 * [[Build Process]]
 * [[Node Test Framework]]
-* [[Node msg Conventions]]
 * [[Node Design Guidelines]]
 * [[Node-RED dictionary]]
 
