@@ -28,7 +28,7 @@
 
 * Canvas: The drawing area in the UI on which flows are designed
 
-* Context
+* Context: JavaScript object used by function nodes to store state between function node invocations.
 
-* Global Context
+* Global Context: A JavaScript object that is shared and is accessible by all function nodes. It is used to store global state.
 
