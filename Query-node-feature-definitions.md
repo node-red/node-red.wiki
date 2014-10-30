@@ -8,7 +8,7 @@ This page defines the features and design conventions that each query node shoul
 
 ### Query nodes SHOULD:
 * Have clearly defined behaviour that determines how the incoming msg object is manipulated and then forwarded
-* Try to be as stateless as possible (same behaviour regardless of say initialiation properties or any other state)
+* Try to be as stateless as possible (same behaviour regardless of say initialization properties or any other state)
 * MULTIPLE MESSAGE/CLONING BEHAVIOUR TO BE DEFINED
 
 * Clean up their state upon close <code>node.on("close", function() {}</code>
