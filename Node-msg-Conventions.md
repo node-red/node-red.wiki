@@ -16,3 +16,7 @@ There are a few reserved properties within the structure of the msg objects bein
     * **msg.location.country**
 
 * **msg.time** - a time. The time should be either JavaScript Date object, or a number of milliseconds since epoch.
+
+
+### For Fitness/activity based nodes/flows ###
+
