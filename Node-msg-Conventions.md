@@ -21,6 +21,7 @@ There are a few reserved properties within the structure of the msg objects bein
 ### For Fitness/activity based nodes/flows: ###
 
 * **msg.payload.id** - The ID of the activity in the given fitness system/API
+* **msg.payload.type** - The type of the activity, example: run/cycle ride
 * **msg.payload.duration** - Duration of the activity in **seconds**
 * **msg.payload.distance** - Distance of activity in **metres**
 * **msg.payload.calories** - Calories burned during activity in **kilocalories**
