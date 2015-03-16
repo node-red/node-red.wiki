@@ -12,9 +12,12 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
-* [[Design: multiuser]]
-* [[Design: subflows]]
-* [[Design: dynamic palette]]
 * [[Web Nodes outline]]
+* [[Design: multiuser]] - complete(ish)
+* [[Design: subflows]] - complete(ish)
+* [[Design: dynamic palette]] - complete(ish)
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
+
+### Other
+* adminAuth Credential Authentication
