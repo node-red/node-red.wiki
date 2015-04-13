@@ -25,7 +25,7 @@ See also [issue #610](https://github.com/node-red/node-red/issues/610)
                 label: "Alternative Help Link Text",
                 url: "http://example.com"
             }
-        }
+        },
         
         userMenu: false, // Hide the user-menu even if adminAuth is enabled
         
