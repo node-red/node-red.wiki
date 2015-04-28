@@ -12,6 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
+* [[Design: i18n]]
 * [[Design: Editor Themes]]
 * [[Web Nodes outline]]
 * [[Design: multiuser]] - complete(ish)
