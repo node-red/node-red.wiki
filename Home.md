@@ -12,7 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
-* [[Design: Runtime Extension points]]
+* [[Design: Runtime extension points]]
 * [[Design: i18n]]
 * [[Design: Editor Themes]]
 * [[Web Nodes outline]]
