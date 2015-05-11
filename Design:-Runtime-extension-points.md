@@ -21,6 +21,7 @@ This is where a flow is distributed across multiple runtimes. Two connected node
 The requirements are:
 
  - co-ordinate the deploy of the flow across multiple machines
+ - perform some processing on the flows as part of the deploy process
  - be able to route messages between the instances are defined by the flow
 
 ## Extension Points
