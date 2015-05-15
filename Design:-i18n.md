@@ -154,77 +154,77 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/storage/index.js                      |              |
 |red/storage/localfilesystem.js            | done         |
 |red/util.js                               | done         |
-|nodes/core/analysis/72-sentiment.html     |              |
-|nodes/core/analysis/72-sentiment.js       |              |
+|nodes/core/analysis/72-sentiment.html     | scott        |
+|nodes/core/analysis/72-sentiment.js       | scott        |
 |nodes/core/core/20-inject.html            | done         |
 |nodes/core/core/20-inject.js              | done         |
-|nodes/core/core/25-catch.html             |              |
-|nodes/core/core/25-catch.js               |              |
-|nodes/core/core/33-link.html              |              |
-|nodes/core/core/33-link.js                |              |
-|nodes/core/core/58-debug.html             |              |
-|nodes/core/core/58-debug.js               |              |
-|nodes/core/core/75-exec.html              |              |
-|nodes/core/core/75-exec.js                |              |
-|nodes/core/core/80-function.html          |              |
-|nodes/core/core/80-function.js            |              |
-|nodes/core/core/80-template.html          |              |
-|nodes/core/core/80-template.js            |              |
-|nodes/core/core/89-delay.html             |              |
-|nodes/core/core/89-delay.js               |              |
-|nodes/core/core/89-trigger.html           |              |
-|nodes/core/core/89-trigger.js             |              |
-|nodes/core/core/90-comment.html           |              |
-|nodes/core/core/90-comment.js             |              |
-|nodes/core/core/98-unknown.html           |              |
-|nodes/core/core/98-unknown.js             |              |
-|nodes/core/hardware/35-arduino.html       |              |
-|nodes/core/hardware/35-arduino.js         |              |
-|nodes/core/hardware/36-rpi-gpio.html      |              |
-|nodes/core/hardware/36-rpi-gpio.js        |              |
-|nodes/core/io/10-mqtt.html                |              |
-|nodes/core/io/10-mqtt.js                  |              |
-|nodes/core/io/21-httpin.html              |              |
-|nodes/core/io/21-httpin.js                |              |
-|nodes/core/io/22-websocket.html           |              |
-|nodes/core/io/22-websocket.js             |              |
-|nodes/core/io/23-watch.html               |              |
-|nodes/core/io/23-watch.js                 |              |
-|nodes/core/io/25-serial.html              |              |
-|nodes/core/io/25-serial.js                |              |
-|nodes/core/io/31-tcpin.html               |              |
-|nodes/core/io/31-tcpin.js                 |              |
-|nodes/core/io/32-udp.html                 |              |
-|nodes/core/io/32-udp.js                   |              |
-|nodes/core/io/lib/mqttConnectionPool.js   |              |
-|nodes/core/io/lib/mqtt.js                 |              |
-|nodes/core/logic/10-switch.html           |              |
-|nodes/core/logic/10-switch.js             |              |
-|nodes/core/logic/15-change.html           |              |
-|nodes/core/logic/15-change.js             |              |
-|nodes/core/logic/16-range.html            |              |
-|nodes/core/logic/16-range.js              |              |
-|nodes/core/parsers/70-CSV.html            |              |
-|nodes/core/parsers/70-CSV.js              |              |
-|nodes/core/parsers/70-HTML.html           |              |
-|nodes/core/parsers/70-HTML.js             |              |
-|nodes/core/parsers/70-JSON.html           |              |
-|nodes/core/parsers/70-JSON.js             |              |
-|nodes/core/parsers/70-XML.html            |              |
-|nodes/core/parsers/70-XML.js              |              |
-|nodes/core/social/27-twitter.html         |              |
-|nodes/core/social/27-twitter.js           |              |
-|nodes/core/social/32-feedparse.html       |              |
-|nodes/core/social/32-feedparse.js         |              |
-|nodes/core/social/61-email.html           |              |
-|nodes/core/social/61-email.js             |              |
-|nodes/core/social/91-irc.html             |              |
-|nodes/core/social/91-irc.js               |              |
-|nodes/core/storage/28-tail.html           |              |
-|nodes/core/storage/28-tail.js             |              |
-|nodes/core/storage/50-file.html           |              |
-|nodes/core/storage/50-file.js             |              |
-|nodes/core/storage/65-redisout.html       |              |
-|nodes/core/storage/65-redisout.js         |              |
-|nodes/core/storage/66-mongodb.html        |              |
-|nodes/core/storage/66-mongodb.js          |              |
+|nodes/core/core/25-catch.html             | done         |
+|nodes/core/core/25-catch.js               | done         |
+|nodes/core/core/33-link.html              | scott        |
+|nodes/core/core/33-link.js                | scott        |
+|nodes/core/core/58-debug.html             | done         |
+|nodes/core/core/58-debug.js               | done         |
+|nodes/core/core/75-exec.html              | done         |
+|nodes/core/core/75-exec.js                | done         |
+|nodes/core/core/80-function.html          | done         |
+|nodes/core/core/80-function.js            | done         |
+|nodes/core/core/80-template.html          | done         |
+|nodes/core/core/80-template.js            | done         |
+|nodes/core/core/89-delay.html             | done         |
+|nodes/core/core/89-delay.js               | done         |
+|nodes/core/core/89-trigger.html           | done         |
+|nodes/core/core/89-trigger.js             | done         |
+|nodes/core/core/90-comment.html           | done         |
+|nodes/core/core/90-comment.js             | done         |
+|nodes/core/core/98-unknown.html           | scott        |
+|nodes/core/core/98-unknown.js             | scott        |
+|nodes/core/hardware/35-arduino.html       | scott        |
+|nodes/core/hardware/35-arduino.js         | scott        |
+|nodes/core/hardware/36-rpi-gpio.html      | scott        |
+|nodes/core/hardware/36-rpi-gpio.js        | scott        |
+|nodes/core/io/10-mqtt.html                | done         |
+|nodes/core/io/10-mqtt.js                  | done         |
+|nodes/core/io/21-httpin.html              | done         |
+|nodes/core/io/21-httpin.js                | done         |
+|nodes/core/io/22-websocket.html           | done         |
+|nodes/core/io/22-websocket.js             | done         |
+|nodes/core/io/23-watch.html               | done         |
+|nodes/core/io/23-watch.js                 | done         |
+|nodes/core/io/25-serial.html              | done         |
+|nodes/core/io/25-serial.js                | done         |
+|nodes/core/io/31-tcpin.html               | done         |
+|nodes/core/io/31-tcpin.js                 | done         |
+|nodes/core/io/32-udp.html                 | done         |
+|nodes/core/io/32-udp.js                   | done         |
+|nodes/core/io/lib/mqttConnectionPool.js   | scott        |
+|nodes/core/io/lib/mqtt.js                 | scott        |
+|nodes/core/logic/10-switch.html           | done         |
+|nodes/core/logic/10-switch.js             | done         |
+|nodes/core/logic/15-change.html           | done         |
+|nodes/core/logic/15-change.js             | done         |
+|nodes/core/logic/16-range.html            | done         |
+|nodes/core/logic/16-range.js              | done         |
+|nodes/core/parsers/70-CSV.html            | scott        |
+|nodes/core/parsers/70-CSV.js              | scott        |
+|nodes/core/parsers/70-HTML.html           | scott        |
+|nodes/core/parsers/70-HTML.js             | scott        |
+|nodes/core/parsers/70-JSON.html           | scott        |
+|nodes/core/parsers/70-JSON.js             | scott        |
+|nodes/core/parsers/70-XML.html            | scott        |
+|nodes/core/parsers/70-XML.js              | scott        |
+|nodes/core/social/27-twitter.html         | scott        |
+|nodes/core/social/27-twitter.js           | scott        |
+|nodes/core/social/32-feedparse.html       | scott        |
+|nodes/core/social/32-feedparse.js         | scott        |
+|nodes/core/social/61-email.html           | scott        |
+|nodes/core/social/61-email.js             | scott        |
+|nodes/core/social/91-irc.html             | scott        |
+|nodes/core/social/91-irc.js               | scott        |
+|nodes/core/storage/28-tail.html           | scott        |
+|nodes/core/storage/28-tail.js             | scott        |
+|nodes/core/storage/50-file.html           | scott        |
+|nodes/core/storage/50-file.js             | scott        |
+|nodes/core/storage/65-redisout.html       | scott        |
+|nodes/core/storage/65-redisout.js         | scott        |
+|nodes/core/storage/66-mongodb.html        | scott        |
+|nodes/core/storage/66-mongodb.js          | scott        |
