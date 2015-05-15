@@ -95,32 +95,32 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 
 | File                                     | Who/Progress |
 |------------------------------------------|--------------|
-|editor/js/comms.js                        |              |
-|editor/js/history.js                      |              |
-|editor/js/i18n.js                         |              |
-|editor/js/main.js                         |              |
-|editor/js/nodes.js                        |              |
-|editor/js/settings.js                     |              |
-|editor/js/ui/clipboard.js                 |              |
-|editor/js/ui/deploy.js                    |              |
-|editor/js/ui/editor.js                    |              |
-|editor/js/ui/keyboard.js                  |              |
-|editor/js/ui/library.js                   |              |
-|editor/js/ui/menu.js                      |              |
-|editor/js/ui/notifications.js             |              |
-|editor/js/ui/palette.js                   |              |
-|editor/js/ui/sidebar.js                   |              |
-|editor/js/ui/state.js                     |              |
-|editor/js/ui/subflow.js                   |              |
-|editor/js/ui/tab-config.js                |              |
-|editor/js/ui/tab-info.js                  |              |
-|editor/js/ui/tabs.js                      |              |
-|editor/js/ui/touch/radialMenu.js          |              |
-|editor/js/ui/view.js                      |              |
-|editor/js/ui/workspaces.js                |              |
-|editor/js/user.js                         |              |
-|editor/js/validators.js                   |              |
-|editor/templates/index.mst                |              |
+|editor/js/comms.js                        | Allen        |
+|editor/js/history.js                      | Allen        |
+|editor/js/i18n.js                         | Allen        |
+|editor/js/main.js                         | Allen        |
+|editor/js/nodes.js                        | Allen        |
+|editor/js/settings.js                     | Allen        |
+|editor/js/ui/clipboard.js                 | Allen        |
+|editor/js/ui/deploy.js                    | Allen        |
+|editor/js/ui/editor.js                    | Allen        |
+|editor/js/ui/keyboard.js                  | Allen        |
+|editor/js/ui/library.js                   | Allen        |
+|editor/js/ui/menu.js                      | Allen        |
+|editor/js/ui/notifications.js             | Allen        |
+|editor/js/ui/palette.js                   | Allen        |
+|editor/js/ui/sidebar.js                   | Allen        |
+|editor/js/ui/state.js                     | Allen        |
+|editor/js/ui/subflow.js                   | Allen        |
+|editor/js/ui/tab-config.js                | Allen        |
+|editor/js/ui/tab-info.js                  | Allen        |
+|editor/js/ui/tabs.js                      | Allen        |
+|editor/js/ui/touch/radialMenu.js          | Allen        |
+|editor/js/ui/view.js                      | Allen        |
+|editor/js/ui/workspaces.js                | Allen        |
+|editor/js/user.js                         | Allen        |
+|editor/js/validators.js                   | Allen        |
+|editor/templates/index.mst                | Allen        |
 |red.js                                    |              |
 |red/api/auth/clients.js                   | done         |
 |red/api/auth/index.js                     | done         |
