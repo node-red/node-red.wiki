@@ -160,8 +160,8 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |nodes/core/core/20-inject.js              | done         |
 |nodes/core/core/25-catch.html             | done         |
 |nodes/core/core/25-catch.js               | done         |
-|nodes/core/core/33-link.html              | scott        |
-|nodes/core/core/33-link.js                | scott        |
+|nodes/core/core/33-link.html              |              |
+|nodes/core/core/33-link.js                |              |
 |nodes/core/core/58-debug.html             | done         |
 |nodes/core/core/58-debug.js               | done         |
 |nodes/core/core/75-exec.html              | done         |
@@ -196,8 +196,8 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |nodes/core/io/31-tcpin.js                 | done         |
 |nodes/core/io/32-udp.html                 | done         |
 |nodes/core/io/32-udp.js                   | done         |
-|nodes/core/io/lib/mqttConnectionPool.js   | scott        |
-|nodes/core/io/lib/mqtt.js                 | scott        |
+|nodes/core/io/lib/mqttConnectionPool.js   |              |
+|nodes/core/io/lib/mqtt.js                 |              |
 |nodes/core/logic/10-switch.html           | done         |
 |nodes/core/logic/10-switch.js             | done         |
 |nodes/core/logic/15-change.html           | done         |
