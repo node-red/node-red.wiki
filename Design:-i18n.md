@@ -121,11 +121,11 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |editor/js/user.js                         | Allen        |
 |editor/js/validators.js                   | Allen        |
 |editor/templates/index.mst                | Allen        |
-|red.js                                    |              |
+|red.js                                    | scott        |
 |red/api/auth/clients.js                   | done         |
 |red/api/auth/index.js                     | done         |
 |red/api/auth/permissions.js               | done         |
-|red/api/auth/strategies.js                |              |
+|red/api/auth/strategies.js                | scott        |
 |red/api/auth/tokens.js                    | done         |
 |red/api/auth/users.js                     | done         |
 |red/api/flows.js                          | done         |
@@ -140,18 +140,18 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/i18n.js                               | done         |
 |red/log.js                                | done         |
 |red/nodes/credentials.js                  | done         |
-|red/nodes/Flow.js                         | scott        |
+|red/nodes/Flow.js                         | done         |
 |red/nodes/flows.js                        | done         |
-|red/nodes/index.js                        | scott        |
+|red/nodes/index.js                        | done         |
 |red/nodes/Node.js                         | done         |
 |red/nodes/registry/index.js               | done         |
-|red/nodes/registry/loader.js              | scott        |
-|red/nodes/registry/localfilesystem.js     | scott        |
-|red/nodes/registry/registry.js            | scott        |
-|red/red.js                                |              |
+|red/nodes/registry/loader.js              | done         |
+|red/nodes/registry/localfilesystem.js     | done         |
+|red/nodes/registry/registry.js            | done         |
+|red/red.js                                | scott        |
 |red/server.js                             | done         |
-|red/settings.js                           |              |
-|red/storage/index.js                      |              |
+|red/settings.js                           | scott        |
+|red/storage/index.js                      | scott        |
 |red/storage/localfilesystem.js            | done         |
 |red/util.js                               | done         |
 |nodes/core/analysis/72-sentiment.html     | done         |
