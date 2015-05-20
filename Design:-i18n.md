@@ -140,9 +140,9 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/i18n.js                               | done         |
 |red/log.js                                | done         |
 |red/nodes/credentials.js                  | done         |
-|red/nodes/Flow.js                         |              |
+|red/nodes/Flow.js                         | scott        |
 |red/nodes/flows.js                        | done         |
-|red/nodes/index.js                        |              |
+|red/nodes/index.js                        | scott        |
 |red/nodes/Node.js                         | done         |
 |red/nodes/registry/index.js               | done         |
 |red/nodes/registry/loader.js              |              |
