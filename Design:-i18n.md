@@ -176,8 +176,8 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |nodes/core/core/89-trigger.js             | done         |
 |nodes/core/core/90-comment.html           | done         |
 |nodes/core/core/90-comment.js             | done         |
-|nodes/core/core/98-unknown.html           | scott        |
-|nodes/core/core/98-unknown.js             | scott        |
+|nodes/core/core/98-unknown.html           | done        |
+|nodes/core/core/98-unknown.js             | done        |
 |nodes/core/hardware/35-arduino.html       | done         |
 |nodes/core/hardware/35-arduino.js         | done         |
 |nodes/core/hardware/36-rpi-gpio.html      | done         |
