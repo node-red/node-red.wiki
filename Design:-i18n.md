@@ -145,9 +145,9 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/nodes/index.js                        | scott        |
 |red/nodes/Node.js                         | done         |
 |red/nodes/registry/index.js               | done         |
-|red/nodes/registry/loader.js              |              |
-|red/nodes/registry/localfilesystem.js     |              |
-|red/nodes/registry/registry.js            |              |
+|red/nodes/registry/loader.js              | scott        |
+|red/nodes/registry/localfilesystem.js     | scott        |
+|red/nodes/registry/registry.js            | scott        |
 |red/red.js                                |              |
 |red/server.js                             | done         |
 |red/settings.js                           |              |
