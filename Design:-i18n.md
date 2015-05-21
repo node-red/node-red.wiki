@@ -121,7 +121,7 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |editor/js/user.js                         | Allen        |
 |editor/js/validators.js                   | Allen        |
 |editor/templates/index.mst                | Allen        |
-|red.js                                    | scott        |
+|red.js                                    | done         |
 |red/api/auth/clients.js                   | done         |
 |red/api/auth/index.js                     | done         |
 |red/api/auth/permissions.js               | done         |
@@ -150,8 +150,8 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/nodes/registry/registry.js            | done         |
 |red/red.js                                | scott        |
 |red/server.js                             | done         |
-|red/settings.js                           | scott        |
-|red/storage/index.js                      | scott        |
+|red/settings.js                           | done         |
+|red/storage/index.js                      | done         |
 |red/storage/localfilesystem.js            | done         |
 |red/util.js                               | done         |
 |nodes/core/analysis/72-sentiment.html     | done         |
