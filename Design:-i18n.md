@@ -125,7 +125,7 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/api/auth/clients.js                   | done         |
 |red/api/auth/index.js                     | done         |
 |red/api/auth/permissions.js               | done         |
-|red/api/auth/strategies.js                | scott        |
+|red/api/auth/strategies.js                | Scott        |
 |red/api/auth/tokens.js                    | done         |
 |red/api/auth/users.js                     | done         |
 |red/api/flows.js                          | done         |
@@ -145,10 +145,10 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |red/nodes/index.js                        | done         |
 |red/nodes/Node.js                         | done         |
 |red/nodes/registry/index.js               | done         |
-|red/nodes/registry/loader.js              | done         |
+|red/nodes/registry/loader.js              | Scott        |
 |red/nodes/registry/localfilesystem.js     | done         |
-|red/nodes/registry/registry.js            | done         |
-|red/red.js                                | scott        |
+|red/nodes/registry/registry.js            | Scott        |
+|red/red.js                                | Scott        |
 |red/server.js                             | done         |
 |red/settings.js                           | done         |
 |red/storage/index.js                      | done         |
@@ -212,8 +212,8 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |nodes/core/parsers/70-JSON.js             | done         |
 |nodes/core/parsers/70-XML.html            | done         |
 |nodes/core/parsers/70-XML.js              | done         |
-|nodes/core/social/27-twitter.html         | scott        |
-|nodes/core/social/27-twitter.js           | scott        |
+|nodes/core/social/27-twitter.html         | Scott        |
+|nodes/core/social/27-twitter.js           | Scott        |
 |nodes/core/social/32-feedparse.html       | done         |
 |nodes/core/social/32-feedparse.js         | done         |
 |nodes/core/social/61-email.html           | done         |
