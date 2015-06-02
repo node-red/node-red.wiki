@@ -212,8 +212,8 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |nodes/core/parsers/70-JSON.js             | done         |
 |nodes/core/parsers/70-XML.html            | done         |
 |nodes/core/parsers/70-XML.js              | done         |
-|nodes/core/social/27-twitter.html         | Scott        |
-|nodes/core/social/27-twitter.js           | Scott        |
+|nodes/core/social/27-twitter.html         | done         |
+|nodes/core/social/27-twitter.js           | done         |
 |nodes/core/social/32-feedparse.html       | done         |
 |nodes/core/social/32-feedparse.js         | done         |
 |nodes/core/social/61-email.html           | done         |
