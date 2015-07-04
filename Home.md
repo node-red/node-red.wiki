@@ -12,6 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
+* [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
 * [[Design: i18n]]
 * [[Design: Editor Themes]]
