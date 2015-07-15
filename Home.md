@@ -12,11 +12,12 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
+* [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
-* [[Design: i18n]]
-* [[Design: Editor Themes]]
 * [[Web Nodes outline]]
+* [[Design: Editor Themes]] - complete
+* [[Design: i18n]] - complete
 * [[Design: multiuser]] - complete(ish)
 * [[Design: subflows]] - complete(ish)
 * [[Design: dynamic palette]] - complete(ish)
