@@ -27,6 +27,8 @@ Some basic principles for the new format:
  - 'configuration nodes' are held at the top level. References to config nodes can appear in any flow.
 
 
+Here's an example:
+
     {
         "flows": [
             {
@@ -52,3 +54,4 @@ Some basic principles for the new format:
             }
         ]
     }
+
