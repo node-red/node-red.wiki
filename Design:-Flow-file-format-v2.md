@@ -55,3 +55,42 @@ Here's an example:
         ]
     }
 
+
+---
+
+    ---
+      flows: 
+        - 
+          id: "123.456"
+          name: "name of the flow (aka tab)"
+          nodes: 
+            - 
+              id: "12345"
+              type: "function"
+              x: 0
+              y: 0
+            - 
+              id: "67890"
+              type: "inject"
+              x: 0
+              y: 0
+      configs: 
+        - 
+          id: "12345"
+          type: "mqtt-broker"
+      subflows: 
+        - 
+          id: "123.456"
+          name: "name of the subflow"
+          nodes: 
+            - 
+              id: "12345"
+              type: "function"
+              x: 0
+              y: 0
+            - 
+              id: "67890"
+              type: "inject"
+              x: 0
+              y: 0
+
