@@ -49,3 +49,13 @@ The loop condition is configurable in the toolbar (quick ui mock-up - need to te
 aka - how one thing can become another, and back again.
 
 ![](images/subflows/subflow_lifecycle.png)
+
+Notes:
+
+1. The existing subflow menu options will change.
+    - `Create subflow` will be removed - dragging a subflow node will be the primary way of creating a blank subflow.
+    - `Selection to subflow` will become `group nodes` - and will create an inline-subflow
+    - `ungroup nodes` will be added - and will remove a inline-subflow and reinsert its content in the flow.
+    - need to test the terms 'group' and 'ungroup'
+
+2. Whilst it is possible to convert inline-subflow to template-subflow and back, it is *not* possible to convert to/from a loop subflow.
