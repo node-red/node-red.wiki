@@ -36,7 +36,7 @@ The `remove from palette` button does just that. If there is one instance of the
 
 ![](images/subflows/loop_node.png)
 
-A new `loop` node is available in the `function` section of the palette. This can be dragged on to the workspace to create a loop-subflow.
+A new `loop` node is available in the `function` section of the palette. This can be dragged on to the workspace to create a loop-subflow. (node colour/icon tbd)
 
 It is fixed to 1-input and 1-output - this cannot be changed.
 
