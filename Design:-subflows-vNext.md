@@ -6,7 +6,7 @@ The follow design outlines where we'll go next with subflows.
 
 ## Definitions
 
-There are three(ish) types of subflow:
+There are four types of subflow:
 
   - `inline-subflow` : a subflow that is defined and used once within a single flow. It is not reusable. Inputs: 0/1, Outputs: 0/n
   - `loop-subflow` : a subflow that defines a condition under which a message is iterated on. Inputs: 1, Outputs: 1
