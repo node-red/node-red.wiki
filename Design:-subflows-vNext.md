@@ -37,7 +37,7 @@ The edit dialog for the node will also provide a list of nodes within the subflo
 
 ### subflow-instance
 
-Added to a flow by dragging on the template-subflow from the subflow category in the palette.
+Added to a flow by dragging on a template-subflow from the subflow category in the palette.
 
 Double-clicking on the subflow-instance opens its edit dialog. This dialog will:
  - allow the instance name to be set,
