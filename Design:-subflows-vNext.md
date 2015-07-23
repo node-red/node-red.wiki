@@ -64,6 +64,8 @@ Notes:
 
 As inline-subflows and loop-subflows only exist in the context of a single flow, they behave like any other node when copied/pasted/exported/imported.
 
-When a subflow-instance node is exported, the template-subflow will automatically get included in the export.
+When a subflow-instance node is exported, its corresponding template-subflow will automatically get included in the export.
 
 When it is imported, it will examine all existing template-subflows to see if an identical one exists. If it does exist, it avoids adding a duplicate.
+
+A mechanism will be provided (either via toolbar or menu) to export a template-subflow without requiring an instance in the workspace as you do today.
