@@ -6,11 +6,12 @@ The follow design outlines where we'll go next with subflows.
 
 ## Definitions
 
-There are three types of subflow:
+There are three(ish) types of subflow:
 
   - `inline-subflow` : a subflow that is defined and used once within a single flow. It is not reusable. Inputs: 0/1, Outputs: 0/n
   - `loop-subflow` : a subflow that defines a condition under which a message is iterated on. Inputs: 1, Outputs: 1
   - `template-subflow` : a subflow that is added to the palette as a reusable set of nodes. This is equivalent to what we have today. Inputs: 0/1, Outputs: 0/n. It defines a set of properties of its nodes that can be customised by individual instances.
+  - `subflow-instance` : an instance of a template-subflow that appears in a flow
 
 ### inline-subflow
 
@@ -30,11 +31,18 @@ The `edit properties` button presents a list of all nodes in the subflow. The us
 
 When editing a template-subflow, in addition to configuring what status to expose, the `edit properties` button presents a list of all nodes in the subflow and their configurable properties. This will be limited to properties the editor is able to identify as being string/boolean/number/config node types - Object/Array types won’t be available. The user can then select which properties should be exposed to subflow instances. The current proposal only extends this as far as 'real' nodes - not config nodes. This is because config nodes exist at the top level - subflows don't get their own copies of config nodes. Some more thought is needed to see how they could be included here.
 
-The edit dialog for an individual subflow-instance will then present a corresponding list of selected properties and allow the user to provide instance-specific values.
-
 The `remove from palette` button does just that. If there is one instance of the subflow, it is automatically converted to an inline-subflow. If there are more than one, a dialog is shown to ask the user whether to convert each to an inline-subflow, or to delete all instances.
 
-The edit dialog for the node will also provide a list of nodes within the subflow for the user to pick which, if any, should surface they status messages to the subflow instance node.
+The edit dialog for the node will also provide a list of nodes within the subflow for the user to pick which, if any, should surface their status messages to the subflow instance node.
+
+### subflow-instance
+
+Added to a flow by dragging on the template-subflow from the subflow category in the palette.
+
+Double-clicking on the subflow-instance opens its edit dialog. This dialog will:
+ - allow the instance name to be set,
+ - present a list of properties the template-subflow allows to be customised,
+ - provide a button to 'break the link' to the template-subflow. When clicked, the instance will become an inline-subflow.
 
 ### loop-subflow
 
