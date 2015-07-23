@@ -59,3 +59,11 @@ Notes:
     - need to test the terms 'group' and 'ungroup'
 
 2. Whilst it is possible to convert inline-subflow to template-subflow and back, it is *not* possible to convert to/from a loop subflow.
+
+### Import/Export & Copy/Paste
+
+As inline-subflows and loop-subflows only exist in the context of a single flow, they behave like any other node when copied/pasted/exported/imported.
+
+When a subflow-instance node is exported, the template-subflow will automatically get included in the export.
+
+When it is imported, it will examine all existing template-subflows to see if an identical one exists. If it does exist, it avoids adding a duplicate.
