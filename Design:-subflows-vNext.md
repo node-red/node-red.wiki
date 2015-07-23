@@ -28,7 +28,7 @@ The `edit properties` button presents a list of all nodes in the subflow. The us
 
 ![](images/subflows/template_subflow_toolbar.png)
 
-When editing a template-subflow, in addition to configuring what status to expose, the `edit properties` button presents a list of all nodes in the subflow and their configurable properties. This will be limited to properties the editor is able to identify as being string/boolean/number/config node types - Object/Array types won’t be available. The user can then select which properties should be exposed to subflow instances.
+When editing a template-subflow, in addition to configuring what status to expose, the `edit properties` button presents a list of all nodes in the subflow and their configurable properties. This will be limited to properties the editor is able to identify as being string/boolean/number/config node types - Object/Array types won’t be available. The user can then select which properties should be exposed to subflow instances. The current proposal only extends this as far as 'real' nodes - not config nodes. This is because config nodes exist at the top level - subflows don't get their own copies of config nodes. Some more thought is needed to see how they could be included here.
 
 The edit dialog for an individual subflow-instance will then present a corresponding list of selected properties and allow the user to provide instance-specific values.
 
