@@ -1,4 +1,4 @@
-The existing subflow capability in node-red serves a purpose, but is need of further development to be truly useful.
+The existing subflow capability in node-red serves a purpose, but is in need of further development to be truly useful.
 
 The follow design outlines where we'll go next with subflows.
 
