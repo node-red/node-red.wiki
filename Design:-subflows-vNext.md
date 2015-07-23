@@ -4,7 +4,7 @@ The follow design outlines where we'll go next with subflows.
 
 
 
-### Definitions
+## Definitions
 
 There are three types of subflow:
 
@@ -44,3 +44,8 @@ It is fixed to 1-input and 1-output - this cannot be changed.
 
 The loop condition is configurable in the toolbar (quick ui mock-up - need to test if there’s enough room to do it in the toolbar directly, or via some other means)
 
+## Lifecycle model
+
+aka - how one thing can become another, and back again.
+
+![](images/subflows/subflow_lifecycle.png)
