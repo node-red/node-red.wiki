@@ -14,4 +14,7 @@ There are three types of subflow:
 
 ### inline-subflow
 
-A new `subflow` node is []! 
+![](images/subflows/subflow_node.png)
+
+A new `subflow` node is available in the `function` section of the palette. This can be dragged onto the workspace to create an `inline-subflow`. It defaults to 1-input/1-output as we expect subflows to most commonly be used mid-flow.  
+
