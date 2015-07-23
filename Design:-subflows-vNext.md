@@ -20,7 +20,7 @@ A new `subflow` node is available in the `function` section of the palette. This
 
 ![](images/subflows/inline_subflow_toolbar.png)
 
-An option exists in the subflow toolbar to add it to the palette. This will move the definition to the top level, and the flow node replaced with a subflow-instance node.
+An option exists in the subflow toolbar to add it to the palette. This will extract the subflow definition, and substitute a subflow-instance node in its place.
 
 ### template-subflow
 
