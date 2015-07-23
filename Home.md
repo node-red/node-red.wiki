@@ -12,7 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
-* [[Design: subflows] vNext]
+* [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
