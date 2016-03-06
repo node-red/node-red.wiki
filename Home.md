@@ -25,7 +25,6 @@
 * [[Design: dynamic palette]] - complete(ish)
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
-* [[Individual Node designs]]
 
 ### Other
 * [[adminAuth Credential Authentication]]
