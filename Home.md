@@ -12,6 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
+* [[Design: Version Control]]
 * [[Design: Runtime/Editor Split]]
 * [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
