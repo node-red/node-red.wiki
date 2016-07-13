@@ -12,6 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
+* [[Design: Encryption of credentials]]
 * [[Design: Version Control]]
 * [[Design: Runtime/Editor Split]]
 * [[Design: subflows vNext]]
