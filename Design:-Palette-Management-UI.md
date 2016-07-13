@@ -1,3 +1,5 @@
+Target: 0.15
+
 The runtime admin api provides methods for managing the nodes in the runtime. Add/Remove (by npm module name) and Enable/Disable (at the module and node-set level).
 
 We need to add a suitable UI component to the editor that allows the user to manage their palette.
