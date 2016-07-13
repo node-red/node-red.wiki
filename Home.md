@@ -12,8 +12,8 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
-* [[Design: Encryption of credentials]]
-* [[Design: Version Control]]
+* 0.15: [[Design: Encryption of credentials]]
+* 0.15: [[Design: Version Control]]
 * [[Design: Runtime/Editor Split]]
 * [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
