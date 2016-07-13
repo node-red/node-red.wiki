@@ -9,7 +9,7 @@ It is desirable to have a single artefact (or logical set of artefacts) that can
 
 The priority is version control of flows/credentials - and is the main focus of this work. The *Added Nodes* scenarios are for a future piece of work.
 
-### Deployed Flows
+# Deployed Flows
 
 Use cases include:
 
@@ -83,7 +83,7 @@ There are two parts additions to the UI:
 
 ![](images/vc-deploy-menu/vc-deploy-menu.png)
 
-### Added Nodes
+# Added Nodes
 
 Target: future
 
