@@ -18,3 +18,9 @@ Secondary considerations
  - modify node loading lifecycle so it only loads 'active' nodes - to maximise memory saving
 
 
+### Palette Management UI
+
+### Catalog API
+
+### Runtime handling
+
