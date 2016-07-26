@@ -12,6 +12,7 @@
 * [[Node-RED dictionary]]
 
 ### Design Notes
+* 0.15: [[Design: Concurrent editing handling]]
 * 0.15: [[Design: Palette Management UI]]
 * 0.15: [[Design: Encryption of credentials]]
 * 0.15: [[Design: Version Control]]
