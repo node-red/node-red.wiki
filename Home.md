@@ -1,16 +1,3 @@
-### Architecture
-* [[Architecture Overview]]
-* [[API Reference]] _out of date_
-* [[Definitions]]
-* [[Flow Format]]
-
-### Development
-* [[Code Standards]]
-* [[Build Process]]
-* [[Node Test Framework]]
-* [[Node Design Guidelines]]
-* [[Node-RED dictionary]]
-
 ### Design Notes
 * 0.15: [[Design: Concurrent editing]]
 * 0.15: [[Design: Palette Management UI]]
@@ -32,3 +19,10 @@
 
 ### Other
 * [[adminAuth Credential Authentication]]
+
+### Architecture (out of date)
+* [[Architecture Overview]]
+* [[API Reference]] _out of date_
+* [[Definitions]]
+* [[Flow Format]]
+
