@@ -1,5 +1,4 @@
 ### Design Notes
-* 0.15: [[Design: New Storage API]]
 * 0.15: [[Design: Concurrent editing]]
 * 0.15: [[Design: Palette Management UI]]
 * 0.15: [[Design: Encryption of credentials]]
