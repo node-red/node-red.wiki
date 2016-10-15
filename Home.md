@@ -1,14 +1,16 @@
 ### Design Notes
-* 0.15: [[Design: Concurrent editing]]
-* 0.15: [[Design: Palette Management UI]]
-* 0.15: [[Design: Encryption of credentials]]
-* 0.15: [[Design: Version Control]]
+* [[Design: Usage telemetry]]
+* [[Design: Concurrent editing]]
+* [[Design: Version Control]]
 * [[Design: Runtime/Editor Split]]
 * [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
 * [[Web Nodes outline]]
+---
+* 0.15: [[Design: Palette Management UI]] - complete
+* 0.15: [[Design: Encryption of credentials]] - complete
 * [[Design: Editor Themes]] - complete
 * [[Design: i18n]] - complete
 * [[Design: multiuser]] - complete(ish)
