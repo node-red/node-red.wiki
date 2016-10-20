@@ -8,6 +8,7 @@
 * [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
+* [[Architecture: Cluster / Multi Process]]
 * [[Web Nodes outline]]
 ---
 * 0.15: [[Design: Palette Management UI]] - complete
