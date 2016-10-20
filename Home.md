@@ -1,4 +1,5 @@
 ### Design Notes
+* [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: Concurrent editing]]
 * [[Design: Version Control]]
