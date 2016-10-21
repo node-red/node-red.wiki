@@ -75,4 +75,4 @@ Action              | Function                     | Reversed by
 --------------------|------------------------------|---------------------------------------------
 Register node       | `RED.nodes.registerType`     | Handled by the runtime as part of the unload process
 Register http routes| `RED.httpAdmin.get/post/etc` | Add `RED.httpAdmin.remove` function to undo them
-Register log handler| `RED.log.addHandler`         | Add `RED.log.removeHandler`
+Register log handler| `RED.log.addHandler`         | (done) Add `RED.log.removeHandler`
