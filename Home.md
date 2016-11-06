@@ -9,8 +9,9 @@
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
 * [[Architecture: Cluster / Multi Process]]
-* [[Web Nodes outline]]
+
 ---
+
 * 0.15: [[Design: Palette Management UI]] - complete
 * 0.15: [[Design: Encryption of credentials]] - complete
 * [[Design: Editor Themes]] - complete
@@ -23,6 +24,7 @@
 
 ### Other
 * [[adminAuth Credential Authentication]]
+* [[Web Nodes outline]]
 
 ### Architecture (out of date)
 * [[Architecture Overview]]
