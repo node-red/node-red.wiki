@@ -1,4 +1,5 @@
 ### Design Notes
+* [[Design: JSONata integration]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: Concurrent editing]]
