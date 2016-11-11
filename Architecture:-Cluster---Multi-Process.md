@@ -42,8 +42,8 @@ This Node-Red fork uses the native Node-Red cluster module for multi-processing.
 |settings.js|Modified to expose the cluster module in function nodes, also provides the default setting for number of Workers.|
 ##Issues
 
-- [ ] Need to write tests for cluster features
-- [ ] Need to write tests for storage features
+- [x] Need to write tests for cluster features
+- [x] Need to write tests for storage features
 
 ##General Notes
 
