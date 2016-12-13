@@ -16,7 +16,7 @@ After the short description the documentation should give a fuller description o
 All configuration parameters should be described fully, including any incoming msg properties that override the default configuration.  
 
 ###Output  
-Document all outgoing properties that are set of modified by the node.
+Document all outgoing properties that are set or modified by the node.
 
 ###External reference  
 If the node is an interface for an external system or protocol then a link to the relevant home page or similar site should be provided.
