@@ -5,9 +5,8 @@ Create a style guide for node creators, so the node documentation in the Info ta
 Best practices round icon, colour name and section, so pallet is easy to use and nodes all look consistent.  
 
 ##Documentation:  
-The Info tab displays documentation for the selected node.  The following format is suggested to create uniform node documentation.
-
-###Short Description  
+The Info tab displays documentation for the selected node.  The following format is suggested to create uniform node documentation.  
+ 
 The first paragraph should be a short description, which is also used for the hover over text when hovering over nodes in the pallet.  The first paragraph needs to work for both the Info tab and also the hover over text.  The content should provide short description of the primary function of the node.  
 
 ###Description  
