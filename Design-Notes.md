@@ -3,6 +3,7 @@
 They are not end-user documentation. They are not commitments to deliver a particular feature. 
 
 ### Design Notes
+* [[Design: Editable port labels]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: Concurrent editing]]
