@@ -3,13 +3,12 @@
 They are not end-user documentation. They are not commitments to deliver a particular feature. 
 
 ### Design Notes
-* [[Design: Separating the Editor and Runtime]]
+* [[Design: Runtime/Editor Split]]
 * [[Design: Editable port labels]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: Concurrent editing]]
 * [[Design: Version Control]]
-* [[Design: Runtime/Editor Split]]
 * [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
