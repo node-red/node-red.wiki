@@ -4,7 +4,6 @@ They are not end-user documentation. They are not commitments to deliver a parti
 
 ### Design Notes
 * [[Design: Runtime/Editor Split]]
-* [[Design: Editable port labels]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: Concurrent editing]]
@@ -17,6 +16,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 
 ---
 
+* 0.17: [[Design: Editable port labels]] - complete
 * 0.15: [[Design: Palette Management UI]] - complete
 * 0.15: [[Design: Encryption of credentials]] - complete
 * [[Design: Editor Themes]] - complete
