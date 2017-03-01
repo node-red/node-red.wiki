@@ -26,6 +26,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: dynamic palette]] - complete(ish)
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
+* [[Design: Logging Framework]]
 
 ### Other
 * [[adminAuth Credential Authentication]]
