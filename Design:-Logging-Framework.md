@@ -27,7 +27,7 @@ Level of logging to be recorded. Options are:
 - off - no log messages at all
 
 ### metrics
-If metrics is true, flow execution and memory usage are logged.
+When you set true in metrics, flow execution and memory usage are logged.
 
 #### Flow execution
 Receive and send events in each node are outputted into the log. 
