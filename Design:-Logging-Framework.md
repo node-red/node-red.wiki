@@ -1,22 +1,92 @@
+Node-RED supports console logging and custom logging modules.
+
+## Console logging
+To use console log, the following configuration should be set in settings.js.
 ```
     // Configure the logging output
     logging: {
-        // Only console logging is currently supported
+        // Console logging
         console: {
-            // Level of logging to be recorded. Options are:
-            // fatal - only those errors which make the application unusable should be recorded
-            // error - record errors which are deemed fatal for a particular request + fatal errors
-            // warn - record problems which are non fatal + errors + fatal errors
-            // info - record information about the general running of the application + warn + error + fatal errors
-            // debug - record information which is more verbose than info + info + warn + error + fatal errors
-            // trace - record very detailed logging + debug + info + warn + error + fatal errors
-            // off - no log messages at all
             level: "info",
-            // Whether or not to include metric events in the log output
             metrics: false,
-            // Whether or not to include audit events in the log output
+            audit: false
+        }
+    }
+```
+
+There are 3 configurations(level, metrics and audit) in the setting.
+
+### level
+Level of logging to be recorded. Options are:
+- fatal - only those errors which make the application unusable should be recorded
+- error - record errors which are deemed fatal for a particular request + fatal errors
+- warn - record problems which are non fatal + errors + fatal errors
+- info - record information about the general running of the application + warn + error + fatal errors
+- debug - record information which is more verbose than info + info + warn + error + fatal errors
+- trace - record very detailed logging + debug + info + warn + error + fatal errors
+- off - no log messages at all
+
+### metrics
+If metrics is true, flow execution and memory usage are logged.
+
+#### Flow execution
+Receive and send events in each node are outputted into the log. 
+For example, the following logs are outputted from the flow which has inject and debug nodes.
+```
+9 Mar 13:57:53 - [metric] {"level":99,"nodeid":"8bd04b10.813f58","event":"node.inject.receive","msgid":"86c8212c.4ef45","timestamp":1489067873391}
+9 Mar 13:57:53 - [metric] {"level":99,"nodeid":"8bd04b10.813f58","event":"node.inject.send","msgid":"86c8212c.4ef45","timestamp":1489067873392}
+9 Mar 13:57:53 - [metric] {"level":99,"nodeid":"4146d01.5707f3","event":"node.debug.receive","msgid":"86c8212c.4ef45","timestamp":1489067873393}
+```
+#### Memory usage
+Node-RED monitors memory usage every 15 second.
+```
+9 Mar 13:56:24 - [metric] {"level":99,"event":"runtime.memory.rss","value":97517568,"timestamp":1489067784815}
+9 Mar 13:56:24 - [metric] {"level":99,"event":"runtime.memory.heapTotal","value":81846272,"timestamp":1489067784817}
+9 Mar 13:56:24 - [metric] {"level":99,"event":"runtime.memory.heapUsed","value":59267432,"timestamp":1489067784817}
+```
+
+### audit
+If audit is true, API access events are logged with end point, IP address and time stamp.
+
+#### Connect to Node-RED editor
+```
+9 Mar 13:49:42 - [audit] {"event":"library.get.all","type":"flow","level":98,"path":"/library/flows","ip":"127.0.0.1","timestamp":1489067382686}
+9 Mar 13:49:42 - [audit] {"event":"nodes.list.get","level":98,"path":"/nodes","ip":"127.0.0.1","timestamp":1489067382786}
+9 Mar 13:49:42 - [audit] {"event":"nodes.configs.get","level":98,"path":"/nodes","ip":"127.0.0.1","timestamp":1489067382861}
+9 Mar 13:49:43 - [audit] {"event":"flows.get","version":"v2","level":98,"path":"/flows","ip":"127.0.0.1","timestamp":1489067383051}
+9 Mar 13:49:43 - [audit] {"event":"comms.open","level":98,"timestamp":1489067383080}
+```
+
+#### Hit deploy
+```
+9 Mar 13:47:14 - [audit] {"event":"flows.set","type":"full","version":"v2","level":98,"path":"/flows","ip":"127.0.0.1","timestamp":1489067234101}
+```
+
+#### Disconnect Node-RED editor
+```
+9 Mar 13:49:42 - [audit] {"event":"comms.close","level":98,"timestamp":1489067382316}
+```
+
+#### Login and hit deploy
+If settings.js has access control configuration, Node-RED outputs the login users and their permission.
+```
+9 Mar 14:24:06 - [audit] {"event":"auth.login","username":"admin","client":"node-red-editor","scope":"*","level":98,"timestamp":1489069446376}
+9 Mar 14:34:22 - [audit] {"event":"flows.set","type":"full","version":"v2","level":98,"user":{"username":"admin","permissions":"*"},"path":"/flows","ip":"127.0.0.1","timestamp":1489070062519}
+```
+
+## Custom logging module
+Node-RED also supports custom logging module to output logs for outside of Node-RED.
+To use custom logger, settings.js should has custom block in logging block.
+```
+    // Configure the logging output
+    logging: {
+        // Console logging
+        console: {
+            level: "info",
+            metrics: false,
             audit: false
         },
+        // Custom logger
         custom: {
             level: 'off',
             metrics: true,
@@ -28,3 +98,5 @@
         }
     }
 ```
+
+The configurations of level and metrics are same as console logging. handler should have custom logging handler.
