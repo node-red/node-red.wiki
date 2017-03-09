@@ -1,7 +1,7 @@
 Node-RED supports console logging and custom logging modules.
 
 ## Console logging
-To use console log, the following configuration should be set in settings.js.
+To use console log, you can set the following configuration in settings.js.
 ```
     // Configure the logging output
     logging: {
@@ -76,7 +76,7 @@ If settings.js has access control configuration, Node-RED outputs the login user
 
 ## Custom logging module
 Node-RED also supports custom logging module to output logs for outside of Node-RED.
-To use custom logger, settings.js should has custom block in logging block.
+To use custom logger, settings.js has custom block in logging block.
 ```
     // Configure the logging output
     logging: {
