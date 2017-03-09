@@ -2,7 +2,7 @@
 
 http://nodered.jp/docs/api/admin/methods/get/settings/
 
-A node can add their own settings to the above settings.
+A node can add their own settings to be output with the above settings API.
 
 ### Adding a setting
 To add a node setting, add settings object in registerType.
