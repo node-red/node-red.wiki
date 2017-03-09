@@ -46,7 +46,7 @@ Node-RED monitors memory usage every 15 second.
 ```
 
 ### audit
-If audit is true, API access events are logged with end point, IP address and time stamp.
+When you set true to audit, API access events are logged with end point, IP address and time stamp.
 
 #### Connect to Node-RED editor
 ```
