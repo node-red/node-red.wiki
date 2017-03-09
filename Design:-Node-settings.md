@@ -27,6 +27,17 @@ RED.nodes.registerType("tls-config", TLSConfig, {
 
 If a node is disabled, /settings API does not show the node settings.
 
+### Output example
+```
+{
+  "httpNodeRoot":"/",
+  "version":"0.16.2-git",
+  "nodeSettings":{
+    "tlsConfigDisableLocalFiles":false
+  }
+}
+```
+
 ### Overwriting a node setting by settings.js
 If a node setting is specified in settings.js also, a node setting specified in a node will be overwritten by the one in settings.js.
 To overwrite it, specify a setting with the same name.
