@@ -28,6 +28,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
 * [[Design: Logging Framework]]
+* [[Design: Node settings]]
 
 ### Other
 * [[adminAuth Credential Authentication]]
