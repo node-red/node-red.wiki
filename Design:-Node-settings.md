@@ -25,4 +25,14 @@ RED.nodes.registerType("tls-config", TLSConfig, {
 * `value` - The value corresponding with the object name.
 * `exportable` - Whether the value will be output or not.
 
+If a node is disabled, /settings API does not show the node settings.
+
 ### Overwriting a node setting by settings.js
+If a node setting is specified in settings.js also, a node setting specified in a node will be overwritten by the one in settings.js.
+To overwrite it, specify a setting with the same name.
+`tlsConfigDisableLocalFiles:false,`
+
+The node settings in settings.js are not shown in the following cases.
+* The setting is not defined in any node.
+* A node setting sets false to exportable.
+* A node is disabled.
