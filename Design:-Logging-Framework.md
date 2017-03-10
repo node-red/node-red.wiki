@@ -75,7 +75,7 @@ If settings.js has access control configuration, Node-RED outputs the login user
 ```
 
 ## Custom logging module
-Node-RED also supports custom logging modules to output logs to another handler.
+Node-RED also supports custom logging modules to output logs to other handlers.
 ### Use case
 - To output logs to log system outside of Node-RED
 - To gather information from specific nodes
