@@ -14,20 +14,20 @@ To use console log, you can set the following configuration in settings.js.
     }
 ```
 
-There are 3 configurations(level, metrics and audit) in the setting.
+There are 3 configurations, (level, metrics and audit) available in the settings.js file.
 
 ### level
 Level of logging to be recorded. Options are:
-- fatal - only those errors which make the application unusable should be recorded
-- error - record errors which are deemed fatal for a particular request + fatal errors
-- warn - record problems which are non fatal + errors + fatal errors
-- info - record information about the general running of the application + warn + error + fatal errors
-- debug - record information which is more verbose than info + info + warn + error + fatal errors
-- trace - record very detailed logging + debug + info + warn + error + fatal errors
-- off - no log messages at all
+- **fatal** - only those errors which make the application unusable should be recorded
+- **error** - record errors which are deemed fatal for a particular request + fatal errors
+- **warn** - record problems which are non fatal + errors + fatal errors
+- **info** - record information about the general running of the application + warn + error + fatal errors
+- **debug** - record information which is more verbose than info + info + warn + error + fatal errors
+- **trace** - record very detailed logging + debug + info + warn + error + fatal errors
+- **off** - no log messages at all
 
 ### metrics
-When you set true to metrics, Node-RED runtime outputs flow execution and memory usage.
+When you set `metrics: true`, the Node-RED runtime outputs flow execution and memory usage.
 
 #### Flow execution
 Received and sent events in each node are output into the log. 
@@ -38,7 +38,7 @@ For example, the following logs are output from the flow which has inject and de
 9 Mar 13:57:53 - [metric] {"level":99,"nodeid":"4146d01.5707f3","event":"node.debug.receive","msgid":"86c8212c.4ef45","timestamp":1489067873393}
 ```
 #### Memory usage
-Node-RED monitors memory usage every 15 second.
+Node-RED monitors memory usage every 15 seconds.
 ```
 9 Mar 13:56:24 - [metric] {"level":99,"event":"runtime.memory.rss","value":97517568,"timestamp":1489067784815}
 9 Mar 13:56:24 - [metric] {"level":99,"event":"runtime.memory.heapTotal","value":81846272,"timestamp":1489067784817}
@@ -46,7 +46,7 @@ Node-RED monitors memory usage every 15 second.
 ```
 
 ### audit
-When you set true to audit, Admin HTTP API access events are logged with end point, IP address and time stamp.
+When you set `audit: true`, the Admin HTTP API access events are logged with end point, IP address and time stamp.
 
 #### Open Node-RED editor
 ```
@@ -93,15 +93,15 @@ To use custom logger, settings.js has custom block in logging block.
         },
         // Custom logger
         custom: {
-            level: 'off',
+            level: 'debug',
             metrics: true,
             handler: function(settings) {
                 return function(msg) {
-                    console.log(msg.timestamp,msg.event);
+                    console.log(msg.timestamp, msg.event);
                 }
             }
         }
     }
 ```
 
-The configurations of level and metrics are same as console logging. handler should have custom logging handler. You can set any name for logging module except "console".
+The configurations of level and metrics are same as console logging. The handler should define the custom logging handler. You can use any name for the logging module except "console".
