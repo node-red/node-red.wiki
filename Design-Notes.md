@@ -3,6 +3,7 @@
 They are not end-user documentation. They are not commitments to deliver a particular feature. 
 
 ### Design Notes
+* [[Design: Library Sidebar]]
 * [[Design: Node Messaging API]]
 * [[Design: Runtime/Editor Split]]
 * [[Design: Node module lifecycle]]
