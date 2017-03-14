@@ -158,8 +158,8 @@ The previous example becomes:
 
 The current storage API is not going to change:
 
- - `Storage.getLibraryEntry(type,name)`
- - `Storage.saveLibraryEntry(type,name,meta,body)`
+ - [`Storage.getLibraryEntry(type,name)`](http://nodered.org/docs/api/storage/methods/#storagegetlibraryentrytypename)
+ - [`Storage.saveLibraryEntry(type,name,meta,body)`](http://nodered.org/docs/api/storage/methods/#storagesavelibraryentrytypenamemetabody)
 
 
 ---
