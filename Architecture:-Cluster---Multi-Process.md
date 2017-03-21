@@ -1,4 +1,4 @@
-### *THIS SECTION IS REFERRING TO AN [EXPERIMENTAL FORK](https://github.com/TJKoury/node-red/tree/cluster)
+### *THIS SECTION IS REFERRING TO AN EXPERIMENTAL FORK.  A link will be provided when this fork is made available.
 
 ***
 
