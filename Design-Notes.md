@@ -14,7 +14,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
-* [[Design: Enhancements to Split/Join nodes]
+* [[Design: Enhancements to Split/Join nodes]]
 * [[Architecture: Cluster / Multi Process]]
 
 ---
