@@ -22,7 +22,7 @@ before triggering the send of the joined message.
 ### Proposal 1 - Accumulate object mode
 Whilst broadly similar to the **merged object** mode, this would not wait for a count or timeout. It would instead send the accumulated object every time a new message arrives. This way the contents of an accumulated object can keep being updated (and sent) without the user having to resort to function nodes and context and so on.
 
-For example a user want to create the following object
+For example a user wants to create the following object
 
 ```{
    "on": true,
@@ -32,7 +32,7 @@ For example a user want to create the following object
 ```
 from three different UI components - so a switch sends true/false - a slider sends a number 0-255 and a select box sends the "alert".
 
-Using this new mode all three messages could be combined by the join node into the single object without having to resort to a function node and the use of context...
+Using this new mode all three messages could be combined by the join node into the single object without having to resort to a function node and the use of context. Every time one of the inputs changes the complete updated object would be emitted.
 
 ### Proposal 2 - Accumulate name/value pairs mode
 This should also be a sub mode of the **key/value** mode of operation - ie allow use of a msg property (like the topic) to create the properties - this would be even simpler than Proposal 1 above for use with UI nodes.
