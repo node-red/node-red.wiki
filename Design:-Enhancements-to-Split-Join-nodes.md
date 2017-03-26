@@ -37,7 +37,7 @@ Using this new mode all three messages could be combined by the join node into t
 In addition if a msg does arrive with a `msg.completed` property - then the accumulated msg is sent and then the object is reset. This is consistent with other modes.
 
 ### Proposal 2 - Accumulate name/value pairs mode
-This should also be a sub mode of the **key/value** mode of operation - ie allow use of a msg property (like the topic) to create the properties - this would be even simpler than Proposal 1 above for use with UI nodes.
+Similar in thinking to proposal 1, this should also be a sub mode of the **key/value** mode of operation - ie allow use of a msg property (like the topic) to create the properties - this would be even simpler than Proposal 1 above for use with UI nodes.
 
 ### Potential implementation
 These could be implemented, 
