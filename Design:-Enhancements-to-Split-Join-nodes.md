@@ -34,6 +34,8 @@ from three different UI components - so a switch sends true/false - a slider sen
 
 Using this new mode all three messages could be combined by the join node into the single object without having to resort to a function node and the use of context. Every time one of the inputs changes the complete updated object would be emitted.
 
+In addition if a msg does arrive with a `msg.completed` property - then the accumulated msg is sent and then the object is reset. This is consistent with other modes.
+
 ### Proposal 2 - Accumulate name/value pairs mode
 This should also be a sub mode of the **key/value** mode of operation - ie allow use of a msg property (like the topic) to create the properties - this would be even simpler than Proposal 1 above for use with UI nodes.
 
