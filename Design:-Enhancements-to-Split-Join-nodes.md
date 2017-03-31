@@ -39,7 +39,7 @@ In addition if a msg does arrive with a `msg.completed` property - then the accu
 ### Proposal 2 - Accumulate name/value pairs mode
 Similar in thinking to proposal 1, this should also be a sub mode of the **key/value** mode of operation - ie allow use of a msg property (like the topic) to create the properties - this would be even simpler than Proposal 1 above for use with UI nodes.
 
-### Proposal 3
+### Proposal 3 - Topic mode
 Join messages based on the topic. It should be optional to join messages with the same topic, or to join only messages with different topics (diff mode). The count attribute defines how many messages are joined. 
 
 In "same mode", the join node creates an array for each different topic. 
