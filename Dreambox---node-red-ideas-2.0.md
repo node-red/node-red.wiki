@@ -38,3 +38,7 @@ Example: Multiple split nodes to deal with the result of a database query would 
 The node-red client should be installed on a client machine as separate program or maybe browser extension. The purpose of the client is to access the file system of the client, execute commands and so on. It has no gui (would be done via dashboard) and should be available on all node-red platforms, which would make the flow os independent. The client should have a node (or multiple) in node-red to represent its functionality. The client node should be able to address multiple client machines at once. The output msg must therefore contain the client id. The node should have the ability to send wol packages to the client. 
 
 Usage: the node-red client would allow one to write node-red flows who act like client side programs.
+
+***
+### Node-red dashboard tree-view widget
+The dashboard should also provide a tree-view widget.
