@@ -42,3 +42,7 @@ Usage: the node-red client would allow one to write node-red flows who act like 
 ***
 ### Node-red dashboard tree-view widget
 The dashboard should also provide a tree-view widget.
+
+***
+### Delay node - set delay interval via msg attribute
+The delay node should be able to delay a msg for an individual amount of time, set via a msg.property (msg.delayvalue = "30", msg.delayunit = "s"). This delay overrides the default delay in the settings of the node only for the specific msg. 
