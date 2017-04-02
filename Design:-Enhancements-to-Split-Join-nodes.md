@@ -53,6 +53,9 @@ Possible enhancements:
 filter duplicates: discard msg in "same mode" if the identical payload exists already.
 age queue: discard oldest msg from the join queue after a certain time
 
+For a more detailed description and sample implementation please see: [Join node idea](https://github.com/node-red/node-red/wiki/Dreambox:-node-red-ideas-2.0)
+
+
 ### Potential implementation
 These could be implemented, 
  - either as stand alone modes of operation. IE Accumulate objects and Accumulate name/value pairs.
