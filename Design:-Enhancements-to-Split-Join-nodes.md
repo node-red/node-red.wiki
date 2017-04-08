@@ -44,5 +44,4 @@ These could be implemented,
  - either as stand alone modes of operation. IE Accumulate objects and Accumulate name/value pairs.
  - or as a sub mode of the exiting modes - for example by allowing a "special" use of a count of zero inputs to indicate "infinite" (ie send every time).
 
-http://g.recordit.co/SQMEE8pJmD.gif
-
+![](http://g.recordit.co/SQMEE8pJmD.gif)
