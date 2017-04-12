@@ -33,7 +33,11 @@ See also [issue #610](https://github.com/node-red/node-red/issues/610)
         
         login: {
             image: "/absolute/path/to/login/page/big/image" // a 256x256 image
-        }        
+        },
+
+        logout: {
+            redirect: "http://example.com" // As of 0.17
+        }   
     },
 
 
