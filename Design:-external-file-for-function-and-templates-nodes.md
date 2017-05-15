@@ -11,3 +11,5 @@ We propose the addition of a checkbox named `Load from external file` just above
 
 ## Exporting flows
 This brings one problem, what happens when someone exports a flow ?  We propose the addition of a checkbox in the flow export dialog named `Embed external files` that would embed the external file contents within the exported flow making sharing of that flow possible.
+
+Another possibility would be to have some sort of `Export project` option that would export a zip file containing the flow file, settings.js, lib folder and external files.
