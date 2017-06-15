@@ -3,8 +3,6 @@
 
 ***
 
-***
-
 # Multi-Process Model
 
 ## Overview
