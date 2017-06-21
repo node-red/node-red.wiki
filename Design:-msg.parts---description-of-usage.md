@@ -9,7 +9,7 @@ name | type | mandatory | description
 ------------ | ------------- | ------------ | ------------
 type | string | yes | string, buffer, array, object
 id | string | yes | unique id for this set of parts (for example based on original _msgid), to allow for interleaved messages to be rejoined.
-ch | string | yes | character used to join elements of string or buffer, typically `"\n"` for strings and `""` for buffers.
+ch | string | yes | character used to join elements of string or buffer, typically `"\n"` for strings and `""` for buffers, though longer strings and buffers can also be used.
 index | number | yes | an index of the number of parts starting from 0
 count | number | no | total number of part in the set. Typically known for simple splits, unknown for most streams, though a count may be added to files once reading is complete.
 parts | object | no | push down stack of previous parts objects to allow nested splits to be handled.
