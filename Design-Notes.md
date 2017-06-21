@@ -15,6 +15,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
 * [[Design: Enhancements to Split/Join nodes]]
+* [[Design: msg.parts - description of usage]]
 * [[Architecture: Cluster / Multi Process]]
 
 ---
