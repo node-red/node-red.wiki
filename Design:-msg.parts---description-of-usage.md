@@ -13,7 +13,7 @@ ch | string | yes | character used to join elements of string or buffer, typical
 index | number | yes | an index of the number of parts starting from 0
 count | number | no | total number of part in the set. Typically known for simple splits, unknown for most streams, though a count may be added to files once reading is complete.
 parts | object | no | push down stack of previous parts objects to allow nested splits to be handled.
-key | string | no | the key used as the property name within the joined object
+key | string | no | the key used as the property name within the joined object. (Only present if object was split)
 len | number | no | length of an original array ... to be clarified...
 
 #### Current Join behaviour
