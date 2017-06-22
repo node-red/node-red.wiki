@@ -24,3 +24,9 @@ The msg is currently considered complete if
  -  after an optional timeout from the first part to arrive 
 
 Having popped any pushed msg.parts.parts back up to msg.parts the completed `msg` is then output.
+
+#### Discussion
+What the current behaviour allows is that the join can be manipulated by changing msg.parts.count (or msg.complete) on any of the intermediate parts. For example the join can be ended early by saying it is now complete - or extra items inserted by just adding to the the count so the existing join doesn't complete.
+
+However - while this makes sense for strings and objects - may need some thinking about for consequences for arrays as currently we try to preserve order in the array. So what does removing or inserting mean in this context - or rather what should the behaviour actually be.
+ 
