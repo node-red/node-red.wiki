@@ -14,7 +14,7 @@ index | number | yes | an index of the number of parts starting from 0
 count | number | no | total number of part in the set. Typically known for simple splits, unknown for most streams, though a count may be added to files once reading is complete.
 parts | object | no | push down stack of previous parts objects to allow nested splits to be handled.
 key | string | no | the key used as the property name within the joined object. (Only present if object was split)
-len | number | no | split length of array, string or buffer. (Only present if array was split into fixed lengths) 
+len | number | no | split length of array, string or buffer. (Only present if array, string or buffer was split into fixed lengths) 
 
 #### Current Join behaviour
 The msg is currently considered complete if
