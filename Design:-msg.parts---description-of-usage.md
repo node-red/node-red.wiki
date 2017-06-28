@@ -7,14 +7,15 @@ The following sub-properties exists
 
 name | type | mandatory | description
 ------------ | ------------- | ------------ | ------------
-type | string | yes | string, buffer, array, object
+type | string | yes | Either  `string`, `buffer`, `array`, or  `object`
 id | string | yes | unique id for this set of parts (for example based on original _msgid), to allow for interleaved messages to be rejoined.
-ch | string/array | no | the data used to split/join the message. Either a String, for example `"\n"`, or an Array of bytes: `[1,2,3]`. (Only present if the message was split using this value; not present for fixed-length splits).
 index | number | yes | an index of the number of parts starting from 0
 count | number | no | total number of parts in the set. Typically known for simple splits, unknown for most streams, though a count may be added to files once reading is complete.
-parts | object | no | push down stack of previous parts objects to allow nested splits to be handled.
+ch | string/array | no | the data used to split/join the message. Either a String, for example `"\n"`, or an Array of bytes: `[1,2,3]`, `["0x0a","0x0d"]`. (Only present if the message was split using this value; not present for fixed-length splits).
 key | string | no | the key used as the property name within the joined object. (Only present if object was split)
 len | number | no | split length of array, string or buffer. (Only present if array, string or buffer was split into fixed lengths) 
+parts | object | no | push down stack of previous parts objects to allow nested splits to be handled.
+
 
 #### Current Join behaviour
 The msg is currently considered complete if
