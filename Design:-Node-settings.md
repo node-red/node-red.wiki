@@ -71,7 +71,7 @@ Currently, node color is fixed in each node. Using node settings, user can chang
 2. Change registerType definition in nodes/core/io/21-httprequest.html as follows.
 ```
 <script type="text/javascript">
-    var nodeColor = RED.settings.nodeSettings.httpRequestColor;
+    var nodeColor = RED.settings.httpRequestColor;
     RED.nodes.registerType('http request',{
         category: 'function',
         color: nodeColor,
