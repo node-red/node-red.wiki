@@ -8,18 +8,17 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Runtime/Editor Split]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
-* [[Design: Concurrent editing]]
 * [[Design: Version Control]]
 * [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
-* [[Design: Enhancements to Split/Join nodes]]
 * [[Design: msg.parts - description of usage]]
 * [[Architecture: Cluster / Multi Process]]
 
 ---
-
+* 0.17: [[Design: Enhancements to Split/Join nodes]] - complete
+* 0.16: [[Design: Concurrent editing]] - complete
 * 0.17: [[Design: Editable port labels]] - complete
 * 0.15: [[Design: Palette Management UI]] - complete
 * 0.15: [[Design: Encryption of credentials]] - complete
