@@ -1,3 +1,7 @@
+The completed document of this feature is [Custom node settings](https://nodered.org/docs/creating-nodes/node-js#custom-node-settings).
+
+---
+
 /settings API returns only the following built-in fields by default.
 
 http://nodered.org/docs/api/admin/methods/get/settings/
