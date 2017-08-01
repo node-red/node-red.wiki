@@ -14,10 +14,12 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
 * [[Design: msg.parts - description of usage]]
+* [[Design: Changeable node icon]]
 * [[Architecture: Cluster / Multi Process]]
 
 ---
 * 0.17: [[Design: Enhancements to Split/Join nodes]] - complete
+* 0.17: [[Design: Node settings]] - complete
 * 0.16: [[Design: Concurrent editing]] - complete
 * 0.17: [[Design: Editable port labels]] - complete
 * 0.15: [[Design: Palette Management UI]] - complete
@@ -30,7 +32,6 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[npm installable nodes]] - complete
 * [[Live runtime information]] - complete
 * [[Design: Logging Framework]]
-* [[Design: Node settings]]
 
 ### Other
 * [[adminAuth Credential Authentication]]
