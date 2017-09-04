@@ -1,4 +1,4 @@
-_**This is a work in progress. The APIs described here are a mix o **_
+_**This is a work in progress - I'm trying to capture the design as it evolves.**_
 
 # Description
 
