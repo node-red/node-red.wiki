@@ -7,6 +7,7 @@ _**This is a work in progress - I'm trying to capture the design as it evolves.*
    - [Feature Flag](#feature-flag)
    - [Storage API](#storage-api)
    - [Admin API](#admin-api)
+     - [possible-error-states-for-a-project](#possible-error-states-for-a-project)
    - [REST Flows](#rest-flows)
 
 # Description
