@@ -54,6 +54,7 @@ Projects exist in the directory `~/.node-red/projects/`
 # Design
 
  - Runtime use of Projects
+ - Feature Flag
  - Storage API
  - Admin API
 
