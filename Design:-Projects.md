@@ -85,6 +85,7 @@ StorageModule.projects = {
     getProject: getProject,
     createProject: createProject,
 }
+```
 
 _Note:_ this api will grow as the feature is developed - this isn't the final API.
 
