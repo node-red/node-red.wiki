@@ -53,12 +53,40 @@ Projects exist in the directory `~/.node-red/projects/`
 
 # Design
 
+ - Runtime use of Projects
  - Storage API
  - Admin API
 
+## Runtime use of Projects
+
+The goal is to minimise the changes needed in the core of the runtime. There is no need for the core runtime to be aware of projects - it just runs the flows it is given.
+
+The current model is the runtime loads its flows/credentials from the Storage API (`getFlows`) and we already provide an API to tell the runtime to reload its flows from Storage. None of that needs to change. The concept of projects will exist within the Storage layer.
+
+`getFlows/Credentials` will return the current active project flows. When the active project changes, the runtime is told to reload its flows and the storage api will return the new project's flows.
+
+## Feature Flag
+
+The projects feature will be behind a feature flag. The flag will be on by default but automatically disabled if:
+
+ - the user's settings file explicitly disabled projects (for example, in hosted environments)
+ - the storage plugin does not support the new projects api
+
 ## Storage API
 
-The storage API is how the runtime persists all runtime state. It allows users to customise where/how it gets stored. That's a useful abstraction for some environments - such as in Bluemix where there is no persistent file system. But its an abstraction that complicates Projects and Version Control support.
+The storage api will be extended to include the basic projects api. Not all storage implementations will be required to implement the project apis.
+
+```
+StorageModule.projects = {
+    init: init,
+    listProjects: listProjects,
+    getActiveProject: getActiveProject,
+    setActiveProject: setActiveProject,
+    getProject: getProject,
+    createProject: createProject,
+}
+
+_Note:_ this api will grow as the feature is developed - this isn't the final API.
 
 ...
 
