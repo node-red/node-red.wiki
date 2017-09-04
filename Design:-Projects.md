@@ -1,5 +1,14 @@
 _**This is a work in progress - I'm trying to capture the design as it evolves.**_
 
+ - [Description](#description)
+   - [Project files](#project-files)
+ - [Design](#design)
+   - [Runtime use of Projects](#runtime-use-of-projects)
+   - [Feature Flag](#feature-flag)
+   - [Storage API](#storage-api)
+   - [Admin API](#admin-api)
+   - [REST Flows](#rest-flows)
+
 # Description
 
  - A project is a set of files that represent a complete, redistributable Node-RED application.
@@ -184,6 +193,68 @@ Get an individual file's contents -  - _subject to change with Version Control A
 
 Update an individual file's contents -  - _subject to change with Version Control API design_
 
+## REST Flows
+
+### Create a project
+
+#### Create an empty project
+```
+client                                                runtime
+------                                                -------
+
+{                             POST /projects
+  "name": "<name>"         ------------------>         - create project directory
+}                                                      - git init
+                                                       - create default files
+                          REDIRECT GET /projects/<name>
+                            <-----------------
 
 
+```
+
+#### Create project with remote repo - no authentication needed
+```
+client                                                runtime
+------                                                -------
+
+{                             POST /projects
+  "name": "<name>"         ------------------>         - create project directory
+  "remote": {                                          - git init
+    "url": "<giturl>"                                  - git pull remote
+  }
+}                                                     
+                          REDIRECT GET /projects/<name>
+                            <-----------------
+```
+
+#### Create project with remote repo - authentication needed
+```
+client                                                runtime
+------                                                -------
+
+{                             POST /projects
+  "name": "<name>"         ------------------>         - create project directory
+  "remote": {                                          - git init
+    "url": "<giturl>"                                  - git pull remote
+  }                                                    - auth-fail - delete project directory
+}                                                     
+                   400: { error: "git_auth_fail", message: ""}
+                            <-----------------
+
+- gather auth info from user
+
+{                             POST /projects
+  "name": "<name>"         ------------------>         - create project directory
+  "remote": {                                          - git init
+    "url": "<giturl>",                                 - git pull remote inc credentials
+    "auth": {
+      "username": "nick",
+      "password": "pass"
+  }
+}                                                     
+                          REDIRECT GET /projects/<name>
+                            <-----------------
+
+
+```
 
