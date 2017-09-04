@@ -156,6 +156,24 @@ Get a project's metadata
 }
 ```
 
+#### Possible error states for a project
+
+If a project is in some sort of error state, its meta data will include an `errors` property:
+```
+{
+   "name": "my-project",
+   ...
+   "errors": [
+      {"error":"error_code","message":"error_description"}
+   ]
+}
+```
+Possible values for `error_code` are:
+
+ - `invalid_credential_secret` - the credentials are encrypted and we don't have the key
+ - `missing_dependencies` - modules listed in the project's package.json file are not installed
+ - `missing_flow_file` - the cloned project does not appear to contain a flow file
+
 
 ### `PUT /projects/:id`
 
@@ -195,7 +213,11 @@ Update an individual file's contents -  - _subject to change with Version Contro
 
 ## REST Flows
 
-### Create a project
+ - Create an empty project
+ - Create project with remote repo - no authentication needed
+ - Create project with remote repo - authentication needed
+ - Create a project as a copy of an existing one
+ - Set the active project in the runtime
 
 #### Create an empty project
 ```
