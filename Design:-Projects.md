@@ -208,8 +208,6 @@ client                                                runtime
                                                        - create default files
                           REDIRECT GET /projects/<name>
                             <-----------------
-
-
 ```
 
 #### Create project with remote repo - no authentication needed
@@ -254,7 +252,34 @@ client                                                runtime
 }                                                     
                           REDIRECT GET /projects/<name>
                             <-----------------
+```
 
+#### Create a project as a copy of an existing one
+```
+client                                                runtime
+------                                                -------
+
+{                             POST /projects
+  "name": "<toName>",      ------------------>         - create project directory
+  "copy": "<fromName>"                                 - git init
+}                                                      - git pull from existing project
+                                                       
+                        REDIRECT GET /projects/<toName>
+                            <-----------------
+```
+
+#### Set the active project in the runtime
 
 ```
+client                                                runtime
+------                                                -------
+
+{                        PUT /projects/<name>
+  "active": "true"      ------------------>         - update the active project
+}                                                   - tell the runtime to reload its flows
+                                                       
+                        REDIRECT GET /projects/<name>
+                            <-----------------
+```
+
 
