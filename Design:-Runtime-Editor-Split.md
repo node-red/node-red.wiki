@@ -17,7 +17,7 @@ A node-red flow is edited in one place. When deployed, it gets carved up and dif
  - Serves up the editor without a local version of the runtime
  - Custom actions are added behind the deploy action
 
-### Not-RED Editor
+### Node-RED Editor
 
 The Node-RED editor is used for another system entirely that shares the same node/wire visualisation.
 
