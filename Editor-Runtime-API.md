@@ -2,6 +2,8 @@ This is a snap-shot of the complete HTTP and WebSocket interface between the edi
 
 The Authentication and Runtime API parts are already documented as part of the public API.
 
+All URLs are relative to `settings.httpAdminRoot`, which defaults to `/`.
+
 | Authentication                             |                                                          | 
 |--------------------------------------------|----------------------------------------------------------| 
 | GET /auth/login                            | Get the active authentication scheme                     | 
