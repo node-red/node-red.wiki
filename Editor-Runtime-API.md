@@ -1,4 +1,14 @@
-This is a snap-shot of the complete HTTP and WebSocket interface between the editor and runtime.
+***Do not treat this as a fully documented public api - it is a working document***
+
+This is a snap-shot (March 2018) of the complete HTTP and WebSocket interface between the editor and runtime and how it maps to the internals of the runtime.
+
+This has been done to help rationalise the internal mappings and help stabilise the api.
+
+
+ - [HTTP/WS API](#external-api)
+ - [How the HTTP API maps to runtime node api](#internal-api)
+
+### External API
 
 The Authentication and Runtime API parts are already documented as part of the public API.
 
@@ -82,6 +92,10 @@ All URLs are relative to `settings.httpAdminRoot`, which defaults to `/`.
 | Comms API                                  |                                                          | 
 |--------------------------------------------|----------------------------------------------------------| 
 | WebSocket /comms                           |                                                          |
+
+### Internal API
+
+This is a snapshot of how the api is split across source files, and how each of those files reaches into the runtime api. This is a pain to manually generate, so there may be omissions and could likely fall out of sync with reality as things are rationalised.
 
 |                              |                                                                                                                                                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | 
 |------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| 
