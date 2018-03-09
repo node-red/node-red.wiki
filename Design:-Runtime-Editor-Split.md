@@ -16,6 +16,9 @@ The plan is to break them up into their own discrete packages to provide some mo
    - [node-red](#node-red)
  - [Code structure](#code-structure)
 
+ - Related pages
+   - [Editor Runtime API](Editor-Runtime-API)
+   - [Runtime Editor Comms protocol](Runtime-Editor-Comms-protocol)
 
 ## Use Cases
 
