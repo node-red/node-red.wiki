@@ -91,7 +91,7 @@ All URLs are relative to `settings.httpAdminRoot`, which defaults to `/`.
 
 | Comms API                                  |                                                          | 
 |--------------------------------------------|----------------------------------------------------------| 
-| WebSocket /comms                           | [Realtime comms between runtime and editor](wiki/Runtime-Editor-Comms-protocol)                |
+| WebSocket /comms                           | [Realtime comms between runtime and editor](Runtime-Editor-Comms-protocol)                |
 
 ### Internal API
 
