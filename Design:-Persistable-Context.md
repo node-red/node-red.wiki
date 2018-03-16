@@ -80,8 +80,13 @@ The value set in the config is passed to the plugin. These items are defined by 
 #### `default` identifier    
 `default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
 
-> DCJ: In your example above - which is the default ? 
->> HU: I added the default example in above.  
+> DCJ: Should the default have a real name  - and the the default just point to the real name ? eg
+
+    redis: { module: "redis.... },
+    default: "redis",
+So that you can swap default easily.
+
+> DCJ: Do we need to think about passwords in the clear in these settings ? Is the whole of settings object available to other nodes ?
 
 > DCJ: Can the default also be existing in memory context if not specified ?  
 >> HU:  
