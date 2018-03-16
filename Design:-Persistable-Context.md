@@ -115,7 +115,7 @@ It executes plugin specific function passed in the argument `command`.
 `Object` can be stored in current memory context, but most external storage cannot handle `Object` as it is. So Node-RED or plugin should serialize/deserialize `Object`.
 > HU: Persistable Context serializes/deserializes `Objects` using JSON.  
 >     If there are some problems, we will consider how solve those.
->> DCJ - how does it know to deserialise ? does it just try to parse it and if successful passes it on ? Or do we just .stringify everything and .parse everything back ?
+>> DCJ - Agreed for version 1
  
 * Directly accessing Object property   
 A user can directly access Object property in current memory context as following.
