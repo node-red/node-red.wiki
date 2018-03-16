@@ -1,0 +1,4 @@
+ - Document existing `$(ENV_VAR)` usage
+ - Add envvar as option to TypedInput
+ - Project Settings
+ - Subflow instance properties
