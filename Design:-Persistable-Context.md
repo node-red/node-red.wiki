@@ -1,0 +1,125 @@
+_**This is a work in progress.**_
+
+# Description
+Currently context data is stored in the local memory of a Node.js instance running Node-RED.  
+The proposed feature allows Context to be stored in any external storage.  
+
+## Use cases
+* **Enable persistence of Context across restarts**  
+Currently the contents of Context is just held in memory. When the runtime restarts, its contents is lost.
+Using this feature, you can persist contents by storing it in external storage (e.g. local file-system).
+
+* **Enable shared context between instances**  
+Currently Context is stored in local memory, so you can not share contents with other instances.
+By using this feature, you can share contents of Context with other instances by storing it in external storage (e.g. Redis).  
+
+## API design  
+Just like the Storage API, this functionality is provided in plugin mechanism.  
+Users can use it by installing a plugin corresponding to the external storage you want to use.  
+Users can use multiple external storages for different purposes.
+
+## Usage
+If you want to access the external storage, add the prefix(*) to the key of context data as follows.
+
+(*)prefix(TBD) : `$[identifier].`   
+
+   e.g. `$redis.id`
+
+   `identifier` is optional and defined in settings.js. see [Configuration](#configuration).
+
+  If prefix is not added, data in current local memory is accessed.
+
+### how to use in function node
+![function](https://github.com/node-red-hitachi/node-red/wiki/images/inFunction.png)
+
+### how to use in change node (or other nodes)
+![change](https://github.com/node-red-hitachi/node-red/wiki/images/inChange.png)
+
+### Configuration
+The `contextStorage` property in settings.js can be used to identify a plugin to use.  
+  
+**settings.js**
+```JavaScript
+contextStorage : {
+    file:{                        // identifer
+        module:"localfilesystem", // module
+        config:{                  // config
+            dir:"/"
+        }
+    },
+    redis:{
+        module:"redis",
+        config:{
+            host:"172.0.0.1",
+            port:6379,
+            namespace:"nodered"
+        }
+    },
+    default:{
+        module:"mysql",
+        config:{
+            host:"172.0.0.1",
+            port:3306,
+            user:"root",
+            password:"",
+            database:"test"
+        }
+    }
+    // you can use `file` as the `default`.
+    // get default(){ return this.file }
+}
+```
+
+* **identifier**  
+The identifier is used to identify which plugin to use on Node-RED.
+* **module**  
+The module is used by the identifier. It is required in Node-RED.  
+* **config**  
+The value set in the config is passed to the plugin. These items are defined by the plugin developer.  
+
+#### `default` identifier    
+`default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
+
+> DCJ: In your example above - which is the default ? 
+>> HU: I added the default example in above.  
+
+> DCJ: Can the default also be existing in memory context if not specified ?  
+>> HU:  
+>> I think it is better to use existing memory context if `default` is not specified.  
+>> but I'm worry that a user may continue to use existing memory context unintentionally.  
+>> I think Node-RED should send warn to user. (but it will be too noisy...)
+
+## Executing plugin specific function  
+Currently, `get` / `set` / `keys` is only methods to handle Context.  
+In Redis and others, an atomic API such as `INCR` can be used, but it can not be used in the current.  
+So we provide `run` method to execute plugin specific function .  
+
+### run(command, key, value)
+It executes plugin specific function passed in the argument `command`.  
+
+| Argument | Description |
+| -------- | -------- |
+| command | The function name to execute |
+| key | The key to pass 'command' |
+| value | The value to pass 'command' |
+
+> DCJ: Is any return value just like a get  ? 
+>> HU:  
+>> Yes, `run` returns a value that plugin specific function returns.  
+>> And if the plugin return nothing like a `set`, `run` will return `undefined`.
+
+## Considerations
+* Serializing/Deserializsing JavaScript Objects  
+`Object` can be stored in current memory context, but most external storage cannot handle `Object` as it is. So Node-RED or plugin should serialize/deserialize `Object`.
+> HU: Persistable Context serializes/deserializes `Objects` using JSON.  
+>     If there are some problems, we will consider how solve those.
+ 
+* Directly accessing Object property   
+A user can directly access Object property in current memory context as following.
+```JavaScript
+var onj = {"bar":1};
+flow.set("foo", obj);
+flow.get("foo.bar"); // return 1
+```
+> HU: Persistable Context do not support this.  
+>     If there are some problems, we will consider how solve those.
