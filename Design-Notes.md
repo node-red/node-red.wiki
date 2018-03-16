@@ -6,6 +6,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Runtime/Editor Split]]
 * [[Design: Library Sidebar]]
 * [[Design: Node Messaging API]]
+* [[Design: Environment Variables]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: subflows vNext]]
