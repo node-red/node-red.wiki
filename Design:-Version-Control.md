@@ -1,4 +1,6 @@
-**_This entire design is out of date - do not believe anything it says - @knolleary_**
+**_This entire design is out of date - and has been superseded by [[Design: Projects]]. Do not believe anything it says - @knolleary_**
+
+
 
 Target: 0.15 + 1
 
