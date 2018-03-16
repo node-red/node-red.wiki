@@ -108,16 +108,14 @@ It executes plugin specific function passed in the argument `command`.
 | key | The key to pass 'command' |
 | value | The value to pass 'command' |
 
-> DCJ: Is any return value just like a get  ? 
->> HU:  
->> Yes, `run` returns a value that plugin specific function returns.  
->> And if the plugin return nothing like a `set`, `run` will return `undefined`.
+**Returns** a value that plugin specific function returns. If the plugin return nothing like a `set`, `run` will return `undefined`.
 
 ## Considerations
 * Serializing/Deserializsing JavaScript Objects  
 `Object` can be stored in current memory context, but most external storage cannot handle `Object` as it is. So Node-RED or plugin should serialize/deserialize `Object`.
 > HU: Persistable Context serializes/deserializes `Objects` using JSON.  
 >     If there are some problems, we will consider how solve those.
+>> DCJ - how does it know to deserialise ? does it just try to parse it and if successful passes it on ? Or do we just .stringify everything and .parse everything back ?
  
 * Directly accessing Object property   
 A user can directly access Object property in current memory context as following.
@@ -128,3 +126,4 @@ flow.get("foo.bar"); // return 1
 ```
 > HU: Persistable Context do not support this.  
 >     If there are some problems, we will consider how solve those.
+>> Agreed for version 1. 
