@@ -5,9 +5,9 @@ They are not end-user documentation. They are not commitments to deliver a parti
 ### Design Notes
 * [[Design: Runtime/Editor Split]]
 * [[Design: Persistable Context]]
+* [[Design: Using environment variables]]
 * [[Design: Library Sidebar]]
 * [[Design: Node Messaging API]]
-* [[Design: Using environment variables]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
 * [[Design: subflows vNext]]
