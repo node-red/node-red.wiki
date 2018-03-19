@@ -84,15 +84,19 @@ The value set in the config is passed to the plugin. These items are defined by 
 
     redis: { module: "redis.... },
     default: "redis",
-So that you can swap default easily ?
+
+> So that you can swap default easily ?
+>> NOL: Either/or - default could be an alias for another config, or a full options object.
 
 > DCJ: Do we need to think about passwords in the clear in these settings ? Is the whole of settings object available to other nodes ?
+>> NOL: The settings file contents is not accessible to the whole runtime - only the bits we choose to expose. How the user provides values to the file is up to them, such as env-var etc.
 
 > DCJ: Can the default also be existing in memory context if not specified ?  
 >> HU:  
 >> I think it is better to use existing memory context if `default` is not specified.  
 >> but I'm worry that a user may continue to use existing memory context unintentionally.  
 >> I think Node-RED should send warn to user. (but it will be too noisy...)
+>>> NOL: rather than 'if not specified', what if they explicitly set `default` to `"memory"` as a special identifier.
 
 ## Executing plugin specific function  
 Currently, `get` / `set` / `keys` is only methods to handle Context.  
