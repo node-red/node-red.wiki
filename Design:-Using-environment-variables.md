@@ -15,6 +15,8 @@ The first step here is to add Environment Variable as one of the pre-defined typ
 
 It should be possible to declare the env-vars a project uses within its settings, along with default values for them. It would then be possible to override the default values using normal env-vars. These would be stored in a project's `settings.json` file. As the values may be credentials, they would need to be encrypted.
 
+![](images/env-var/nr-envvar-projsettings.png)
+
 #### Project Profiles
 
 Extending the Project Settings idea, we could consider adding the ability to have named profiles for the project. For example, you can define a 'test' profile and associated env-var values, and a 'production' profile with its own values. It should then be possible, through some mechanism (env var, command-line option etc) to tell the runtime which profile to use.
