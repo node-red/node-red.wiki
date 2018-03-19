@@ -24,3 +24,5 @@ Extending the Project Settings idea, we could consider adding the ability to hav
 ### 3. Subflow Instance Properties
 
 We've had an item on the backlog for a long time to allow subflow instances to be customised. This could be achieved using the env-var model - where a user is able to set env-var values within a Subflow Instance node's properties that apply only to the nodes within that instance.
+
+![](images/env-var/nr-envvar-subflows.png)
