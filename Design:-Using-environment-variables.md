@@ -8,6 +8,9 @@ The basic usability of the `$(ENV_VAR)` approach has issues. It can only be used
 
 The first step here is to add Environment Variable as one of the pre-defined types in the TypedInput widget. That will make it a first-class configuration option and can be used with any node property. The `RED.utils.setMessageProperty` function can be updated to support env-var lookup - meaning Switch/Change node rules will be able to use them.
 
+![](images/env-var/nr-envvar-typedinput.png)
+
+
 ### 2. Project Settings
 
 It should be possible to declare the env-vars a project uses within its settings, along with default values for them. It would then be possible to override the default values using normal env-vars. These would be stored in a project's `settings.json` file. As the values may be credentials, they would need to be encrypted.
