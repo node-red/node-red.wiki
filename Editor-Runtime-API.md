@@ -14,6 +14,8 @@ The Authentication and Runtime API parts are already documented as part of the p
 
 All URLs are relative to `settings.httpAdminRoot`, which defaults to `/`.
 
+<details>
+
 | Authentication                             |                                                          | 
 |--------------------------------------------|----------------------------------------------------------| 
 | GET /auth/login                            | Get the active authentication scheme                     | 
@@ -92,6 +94,9 @@ All URLs are relative to `settings.httpAdminRoot`, which defaults to `/`.
 | Comms API                                  |                                                          | 
 |--------------------------------------------|----------------------------------------------------------| 
 | WebSocket /comms                           | [Realtime comms between runtime and editor](Runtime-Editor-Comms-protocol)                |
+
+</details>
+
 
 ### Internal API
 
