@@ -4,6 +4,10 @@ There are a few other places where we want to enable more flexible configuration
 
 The basic usability of the `$(ENV_VAR)` approach has issues. It can only be used for node properties that are String types. For example, you can't use it within the Change or Switch node rules as the details of each rule are wrapped up into a single JavaScript Object. It's also not an obvious thing - you need to know about it in order to use it.
 
+ - [Add envvar as option to TypedInput](#1-add-envvar-as-option-to-typedinput)
+ - [Project Settings](#2-project-settings)
+ - [Subflow Instance Properties](#3-subflow-instance-properties)
+
 ### 1. Add envvar as option to TypedInput
 
 The first step here is to add Environment Variable as one of the pre-defined types in the TypedInput widget. That will make it a first-class configuration option and can be used with any node property. The `RED.utils.setMessageProperty` function can be updated to support env-var lookup - meaning Switch/Change node rules will be able to use them.
