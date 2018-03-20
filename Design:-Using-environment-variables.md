@@ -7,7 +7,7 @@ The basic usability of the `$(ENV_VAR)` approach has issues. It can only be used
  - [Add envvar as option to TypedInput](#1-add-envvar-as-option-to-typedinput)
  - [Project Settings](#2-project-settings)
  - [Subflow Instance Properties](#3-subflow-instance-properties)
-
+ - [Compound Env Vars](#4-compound-env-vars)
 ### 1. Add envvar as option to TypedInput
 
 The first step here is to add Environment Variable as one of the pre-defined types in the TypedInput widget. That will make it a first-class configuration option and can be used with any node property. The `RED.utils.setMessageProperty` function can be updated to support env-var lookup - meaning Switch/Change node rules will be able to use them.
@@ -31,7 +31,7 @@ We've had an item on the backlog for a long time to allow subflow instances to b
 
 ![](images/env-var/nr-envvar-subflows.png)
 
-## Compound env-vars
+### 4. Compound env-vars
 
 We currently only support using `$(ENV_VAR)` syntax if it is the complete node property - you cannot use `$()` within a longer string. But that would be quite useful to do.
 
