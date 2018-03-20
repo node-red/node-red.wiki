@@ -39,9 +39,9 @@ For example, an MQTT node that subscribes to `$(HOSTNAME)/events`. To achieve th
 
 The question is whether we can support this sort of compound syntax within the editor.
 
-Within a normal `<input>`, it would just be case of looking for any and all `/\$\([a-zA-Z_][a-zA-Z0-9_]*\)/` and substituting the corresponding value. The major issue with this approach is the longer properties, such as a Function or Template, are more likely to legitimately want to have `$(FOO)` appear in them without intending to be substituted. This is a real concern (and main reason why we've not done it already).
+Within a normal `<input>`, it would just be case of looking for any and all `/\$\([a-zA-Z_][a-zA-Z0-9_]*\)/` and substituting the corresponding value. The major issue with this approach is the longer properties, such as a Function or Template, are more likely to legitimately want to have `$(FOO)` appear in them without intending to be substituted. This is a real concern and likely to be sufficient reason not to add support for it.
 
-With the proposed TypedInput additional, the user would simply enter `FOO` into the input as the name of the env var to use. The problem then becomes how to do compound env-vars here - there's no markup to indicate name of env var versus text to concatenate it with. An option would be to require the use of `$(FOO)` if needed to delimit the env var.
+With the proposed TypedInput addition, the user would simply enter `FOO` into the input as the name of the env var to use. The problem then becomes how to do compound env-vars here - there's no markup to indicate name of env var versus text to concatenate it with. An option would be to require the use of `$(FOO)` if needed to delimit the env var.
 
  - `FOO` - looks up `process.env.FOO`
  - `$(FOO)` - looks up `process.env.FOO`
