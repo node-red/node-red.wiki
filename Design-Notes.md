@@ -9,6 +9,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Library Sidebar]]
 * [[Design: Node Messaging API]]
 * [[Design: Node module lifecycle]]
+* [[Design: Runnable Project]]
 * [[Design: Usage telemetry]]
 * [[Design: subflows vNext]]
 * [[Design: Flow file format v2]]
