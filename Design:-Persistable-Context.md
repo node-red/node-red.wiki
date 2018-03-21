@@ -105,19 +105,25 @@ The value set in the config is passed to the plugin. These items are defined by 
 >>>> 3. Store the context variable in memory, and notify a user of the undefined module name.
 >>>> 
 >>>> I listed the actual cases below.  The above handling is related to the case 3.
+>>>
 >>> DCJ: And if entire contextStorage section missing (as-in an upgrade where user hasn't edited settings.js) then use memory.
+>>>> KN: OK. I understand that we should distinguish the case between case 3 and the case that no contextStorage section exists. I added another scenario.
 
 - There are three different scenarios when importing a flow that uses context storage.
 1. A user wants to run the flow as is by settings a context storage appropriately.
-1. A user wants to always store context variable on the same storage (e.g. memory, file).
-1. A user wants to receive an error if a context storage is used involuntarily.
+2. A user wants to always store context variable on the same storage (e.g. memory, file).
+3. A user wants to receive an error if a context storage is used involuntarily.
+4. A user, who upgraded the Node-RED from the previous version without knowing persistable context feature, wants to always store context variable on the memory.
 
 - To support all of the above cases, when the imported flow contains a persistable context:
 1. if the identifier is defined, use the context storage.
-1. if the identifier is not defined but `default` identifier is defined, use the default context storage.
+2. if the identifier is not defined but `default` identifier is defined, use the default context storage.
 > DCJ: In this case - what happens if the default doesn't support a feature (like 'run(...') ? We should warn at least if not exact match. 
-1. if neither the identifier nor a `default` identifier are not defined, throw an exception.
+>> KN: Then we have no clue how to handle the instruction. So we should throw an exception.
+3. if neither the identifier nor a `default` identifier are not defined, throw an exception.
 > DCJ: Yes not running but ideally still able to edit/correct the error if possible.
+>> KN: If a user does not specify `default` identifier, it means they declare that they want to receive an error instead of doing something. So I think that just throwing an exception with an appropriate error message would be fine.
+4. if the entire contextStorage section is missing in settings.js, use `memory` module (same as the current context).
 
 ## Executing plugin specific function  
 Currently, `get` / `set` / `keys` is only methods to handle Context.  
