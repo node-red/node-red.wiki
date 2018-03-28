@@ -7,6 +7,8 @@ Each meeting will:
  - be recorded and minuted so that the wider community can see what discussions were had
  - be held every two weeks, unless otherwise agreed.
 
+---
+
 | Date       | Agenda                                           |
 |------------|--------------------------------------------------|
 | tbd        | tbd                                              |
