@@ -9,6 +9,6 @@ Each meeting will:
 
 ---
 
-| Date       | Agenda                                           |
-|------------|--------------------------------------------------|
-| tbd        | tbd                                              |
+| Date       | Agenda                                 |
+|------------|----------------------------------------|
+| yy-mm-dd   | [[Technical Interchange - yyy-mm-dd]]  |
