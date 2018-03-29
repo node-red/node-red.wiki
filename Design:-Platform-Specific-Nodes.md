@@ -46,3 +46,8 @@ Also 1) should be investigated - though at first glance it's not obvious what th
 all nodes apart from simple UI changes. (IE - could it automatically unhook event handlers and other events such that 
 the node could be left as-is but just flagged unavailable)
  
+#### Tasks
+
+ - [ ] Add `Not Available` to common messages
+ - [ ] Add `N/A : __value__` to common messages
+ - [ ] Get list of current platform specific nodes
