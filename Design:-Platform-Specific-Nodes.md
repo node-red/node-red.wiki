@@ -40,7 +40,7 @@ This then opens up several possible extra possibilities.
 
 ### Proposal
 
-Initial proposal is that nodes should do 2) - IE. been shown - but marked as unavailable, and possibly 3.
+Initial proposal is that nodes should do 2) - IE. be shown - but marked as unavailable, and possibly 3.
 
 Also 1) should be investigated - though at first glance it's not obvious what the editor could do that would be common across
 all nodes apart from simple UI changes. (IE - could it automatically unhook event handlers and other events such that 
