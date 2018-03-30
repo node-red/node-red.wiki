@@ -16,6 +16,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Editor Events]]
 * [[Design: Runtime extension points]]
 * [[Design: msg.parts - description of usage]]
+* [[Design: Platform Specific Nodes]]
 
 ---
 * 0.18: [[Design: Projects]]
