@@ -293,3 +293,4 @@ Currently,`keys()` needs no arguments. How we get all keys in the external stora
       * Cons: You cannot get keys from the external storage by `keys()`  
 
 > HU: I prefer number 1. I think that the cons is small impact same as set/get.
+>> NOL: Agreed - number 1. The change to `keys()` syntax is only for persistable context users and just part of the new api it provides.
