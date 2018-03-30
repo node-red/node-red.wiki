@@ -48,6 +48,18 @@ the node could be left as-is but just flagged unavailable)
  
 #### Tasks
 
- - [ ] Add `Not Available` to common messages
- - [ ] Add `N/A : __value__` to common messages
- - [ ] Get list of current platform specific nodes
+ - [x] Add `Not Available` to common messages
+ - [x] Add `N/A : __value__` to common messages
+ - [x] Get list of current platform specific nodes
+   - [ ] 36-rpi-gpio
+   - [ ] LEDborg
+   - [ ] PiFace
+   - [ ] PiLcd
+   - [ ] PiLiter
+   - [ ] PiSrf
+   - [ ] Pibrella
+   - [ ] mpc3008
+   - [ ] neopixel
+   - [ ] sensehat
+   - [ ] unicorn
+
