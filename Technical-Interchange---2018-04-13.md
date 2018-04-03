@@ -1,1 +1,4 @@
- - Friday 
+ - Time: Friday 13th April - 8am PT/4pm BST/12am JST
+ - Dial-in details:
+ - Attendees: 
+ - Agenda:
