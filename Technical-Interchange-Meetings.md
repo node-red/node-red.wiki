@@ -9,6 +9,6 @@ Each meeting will:
 
 ---
 
-| Date       | Agenda                                 |
-|------------|----------------------------------------|
-| yy-mm-dd   | [[Technical Interchange - yyy-mm-dd]]  |
+| Date         | Agenda                                  |
+|--------------|-----------------------------------------|
+| 2018-04-13   | [[Technical Interchange - 2018-04-13]]  |
