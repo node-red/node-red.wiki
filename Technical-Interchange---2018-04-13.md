@@ -8,4 +8,5 @@
        - Splitting Editor/Runtime
    - Test Helper module - update and feedback - @mblackstock
    - Documentation - encouraging contributions - @mblackstock
-   - communications and coordination - who is working on what? - @mblackstock
+   - communications and coordination - @mblackstock
+      - who is working on what? - all
