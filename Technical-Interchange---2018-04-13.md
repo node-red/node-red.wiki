@@ -2,6 +2,10 @@
  - Dial-in details:
  - Attendees: 
  - Agenda:
-   - test helper - update and feedback - @mblackstock
-   - documentation - encouraging contributions - @mblackstock
+   - Introductions
+       - Say hello, who you are and what you're area of interest is
+   - Overview of the roadmap and plans for 0.19 - @knolleary
+       - Splitting Editor/Runtime
+   - Test Helper module - update and feedback - @mblackstock
+   - Documentation - encouraging contributions - @mblackstock
    - communications and coordination - who is working on what? - @mblackstock
