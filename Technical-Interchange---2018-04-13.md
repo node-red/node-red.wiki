@@ -2,4 +2,6 @@
  - Dial-in details:
  - Attendees: 
  - Agenda:
-   - test helper update and feedback - @mblackstock
+   - test helper - update and feedback - @mblackstock
+   - documentation - encouraging contributions - @mblackstock
+   - communications and coordination - who is working on what? - @mblackstock
