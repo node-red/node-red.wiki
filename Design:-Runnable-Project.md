@@ -34,6 +34,7 @@ The package would provide an npm start script that runs node-red with the approp
 It could also provide a `bin` section that could allow starting via command line if installed globally.
 
 > DCJ: If you run the steps above then node-red and other modules will be installed *below* the CWD in node_modules... all good.  If however we want to take our project dir and npm pack it... on re-installing it the project itself will also be in the node_modules dir thus making npm start (or pathing back to node-red) trickier.
+Another possibility would be to add a bin section to package.json - but that requires a command to be run (and doesn't take parameters) so in order to do that we would also need to create that script/.js file or porvide a template.
 
 ### Runtime settings
 
@@ -46,12 +47,6 @@ module.exports = {
     credentialSecret: process.env.NODE_RED_CREDENTIAL_SECRET
 }
 ```
-
-
-### Credentials
-
-When deploying a project, it may also need to have credentials provided. Normally when exporting flows we don't include credentials. By default everything in the projects folder including credentials will be included. How do we make it obvious to people they could be copying credentials externally ? Do we also include *cred.json in .gitignore/.npmignore by default ?
-
 
 ### Dockerfile
 
