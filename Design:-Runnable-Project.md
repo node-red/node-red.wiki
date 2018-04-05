@@ -1,4 +1,4 @@
-**Note:** Added a branch runnable-project to experiment - https://github.com/node-red/node-red/tree/runnable-project
+**Note:** Added a branch `runnable-project` to experiment - https://github.com/node-red/node-red/tree/runnable-project
 
 One of the goals of the Projects feature is to treat a project as a deployable artefact.
 
