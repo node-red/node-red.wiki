@@ -11,5 +11,7 @@
    - Test Helper module - update and feedback - @mblackstock
    - Documentation - encouraging contributions - @mblackstock
    - communications and coordination - @mblackstock
+      - creating a separate mailing list for node-red-dev - @knolleary
+      - moving the google mailing list to discourse - @knolleary
       - who is working on what? - all
    - Find a regular time-slot for this call
