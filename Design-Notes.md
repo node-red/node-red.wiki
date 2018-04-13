@@ -37,6 +37,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 * [[Design: Version Control]] - superseded by Projects
 
 ### Other
+* [[Pluggable Message Routing]]
 * [[adminAuth Credential Authentication]]
 * [[Web Nodes outline]]
 * [[Architecture: Cluster / Multi Process]]
