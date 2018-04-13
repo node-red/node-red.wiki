@@ -1,6 +1,18 @@
  - Time: Friday 13th April - 8am PT/4pm BST/12am JST
  - Dial-in details: WebEx link supplied in calendar invite and shared in #dev on slack
- - Attendees: 
+ - Attendees:
+   - Nick O'Leary
+   - Dave Conway-Jones
+   - Brian Innes
+   - Jeff Eiden
+   - Kazuhito Yokoi
+   - Kunihiko Toumura
+   - Mike Blackstock
+   - Nathanael Lecaude
+   - Nisiyama
+   - Ted H
+   - Wojtek Siudzinski
+
  - Agenda:
    - Introductions
        - Say hello, who you are and what you're area of interest is
@@ -8,6 +20,7 @@
    - Overview of the roadmap and plans for 0.19 - @knolleary
        - Splitting Editor/Runtime
        - Persistable Context
+       - Runnable Projects
    - Test Helper module - update and feedback - @mblackstock
    - Documentation - encouraging contributions - @mblackstock
    - communications and coordination - @mblackstock
