@@ -37,7 +37,7 @@ To change a wire routing:
 1. User hits deploy.
 1. Flow works as usual.  Router node implementation handles communications with outside systems or protocols.
 
-[[images/wire-nodes.png]]
+[[https://raw.githubusercontent.com/wiki/SenseTecnic/node-red/images/wire-nodes.png]]
 Wire nodes could be shown as a dot on a wire (for example).  When the user hovers, the node name and status could be shown.
 
 ## 2. Routing using a pluggable _routing_ module
