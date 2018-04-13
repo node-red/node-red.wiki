@@ -1,12 +1,15 @@
  - Time: Friday 13th April - 8am PT/4pm BST/12am JST
- - Dial-in details:
+ - Dial-in details: WebEx link supplied in calendar invite and shared in #dev on slack
  - Attendees: 
  - Agenda:
    - Introductions
        - Say hello, who you are and what you're area of interest is
+   - Purpose of the call - discussion
    - Overview of the roadmap and plans for 0.19 - @knolleary
        - Splitting Editor/Runtime
+       - Persistable Context
    - Test Helper module - update and feedback - @mblackstock
    - Documentation - encouraging contributions - @mblackstock
    - communications and coordination - @mblackstock
       - who is working on what? - all
+   - Find a regular time-slot for this call
