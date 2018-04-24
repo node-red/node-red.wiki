@@ -232,6 +232,1174 @@ The following table shows the simplified runtime api.
 |||||
 |**Comms API**||||
 |api/editor/comms.js|WebSocket /comms|Realtime comms between runtime and editor|*tbd*|
-
-
 </details>
+
+### Work in progress API
+
+## Objects
+
+<dl>
+<dt><a href="#RED">RED</a> : <code>object</code></dt>
+<dd></dd>
+</dl>
+
+## Typedefs
+
+<dl>
+<dt><a href="#CommsConnection">CommsConnection</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#Flows">Flows</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#Flow">Flow</a> : <code>object</code></dt>
+<dd></dd>
+<dt><a href="#User">User</a> : <code>object</code></dt>
+<dd><p>A user accessing the API</p>
+</dd>
+</dl>
+
+<a name="RED"></a>
+
+## RED : <code>object</code>
+**Kind**: global namespace  
+
+* [RED](#RED) : <code>object</code>
+    * [.comms](#RED.comms) : <code>object</code>
+        * [.addConnection(opts)](#RED.comms.addConnection) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.removeConnection(opts)](#RED.comms.removeConnection) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.subscribe(opts)](#RED.comms.subscribe) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.unsubscribe(opts)](#RED.comms.unsubscribe) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.flows](#RED.flows) : <code>object</code>
+        * [.getFlows(opts)](#RED.flows.getFlows) ⇒ [<code>Promise.&lt;Flows&gt;</code>](#Flows)
+        * [.setFlows(opts)](#RED.flows.setFlows) ⇒ [<code>Promise.&lt;Flows&gt;</code>](#Flows)
+        * [.addFlow(opts)](#RED.flows.addFlow) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.getFlow(opts)](#RED.flows.getFlow) ⇒ [<code>Promise.&lt;Flow&gt;</code>](#Flow)
+        * [.updateFlow(opts)](#RED.flows.updateFlow) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.deleteFlow(opts)](#RED.flows.deleteFlow) ⇒ <code>Promise</code>
+        * [.getNodeCredentials(opts)](#RED.flows.getNodeCredentials) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.library](#RED.library) : <code>object</code>
+        * [.getEntry(opts)](#RED.library.getEntry) ⇒ <code>Promise.&lt;(String\|Object)&gt;</code>
+        * [.saveEntry(opts)](#RED.library.saveEntry) ⇒ <code>Promise</code>
+        * [.getEntries(opts)](#RED.library.getEntries) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.nodes](#RED.nodes) : <code>object</code>
+        * [.getNodeInfo(opts)](#RED.nodes.getNodeInfo) ⇒ <code>Promise.&lt;NodeInfo&gt;</code>
+        * [.getNodeList(opts)](#RED.nodes.getNodeList) ⇒ <code>Promise.&lt;NodeList&gt;</code>
+        * [.getNodeConfig(opts)](#RED.nodes.getNodeConfig) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.getNodeConfigs(opts)](#RED.nodes.getNodeConfigs) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.getModuleInfo(opts)](#RED.nodes.getModuleInfo) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+        * [.addModule(opts)](#RED.nodes.addModule) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+        * [.removeModule(opts)](#RED.nodes.removeModule) ⇒ <code>Promise</code>
+        * [.setModuleState(opts)](#RED.nodes.setModuleState) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+        * [.setNodeSetState(opts)](#RED.nodes.setNodeSetState) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+        * [.getIconList(opts)](#RED.nodes.getIconList) ⇒ <code>Promise.&lt;IconList&gt;</code>
+        * [.getIcon(opts)](#RED.nodes.getIcon) ⇒ <code>Promise.&lt;Buffer&gt;</code>
+    * [.projects](#RED.projects) : <code>object</code>
+        * [.listProjects(opts)](#RED.projects.listProjects) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.createProject(opts)](#RED.projects.createProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.initialiseProject(opts)](#RED.projects.initialiseProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getActiveProject(opts)](#RED.projects.getActiveProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.setActiveProject(opts)](#RED.projects.setActiveProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getProject(opts)](#RED.projects.getProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.updateProject(opts)](#RED.projects.updateProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.deleteProject(opts)](#RED.projects.deleteProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getStatus(opts)](#RED.projects.getStatus) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getBranches(opts)](#RED.projects.getBranches) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getBranchStatus(opts)](#RED.projects.getBranchStatus) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.setBranch(opts)](#RED.projects.setBranch) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.deleteBranch(opts)](#RED.projects.deleteBranch) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.commit(opts)](#RED.projects.commit) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getCommit(opts)](#RED.projects.getCommit) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getCommits(opts)](#RED.projects.getCommits) ⇒ <code>Promise.&lt;Array&gt;</code>
+        * [.abortMerge(opts)](#RED.projects.abortMerge) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.resolveMerge(opts)](#RED.projects.resolveMerge) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getFiles(opts)](#RED.projects.getFiles) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getFile(opts)](#RED.projects.getFile) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.stageFile(opts)](#RED.projects.stageFile) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.unstageFile(opts)](#RED.projects.unstageFile) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.revertFile(opts)](#RED.projects.revertFile) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getFileDiff(opts)](#RED.projects.getFileDiff) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getRemotes(opts)](#RED.projects.getRemotes) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.addRemote(opts)](#RED.projects.addRemote) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.removeRemote(opts)](#RED.projects.removeRemote) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.updateRemote(opts)](#RED.projects.updateRemote) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.pull(opts)](#RED.projects.pull) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.push(opts)](#RED.projects.push) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.settings](#RED.settings) : <code>object</code>
+        * [.getRuntimeSettings(opts)](#RED.settings.getRuntimeSettings) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getUserSettings(opts)](#RED.settings.getUserSettings) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.updateUserSettings(opts)](#RED.settings.updateUserSettings) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getUserKeys(opts)](#RED.settings.getUserKeys) ⇒ <code>Promise.&lt;Object&gt;</code>
+        * [.getUserKey(opts)](#RED.settings.getUserKey) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.generateUserKey(opts)](#RED.settings.generateUserKey) ⇒ <code>Promise.&lt;String&gt;</code>
+        * [.removeUserKey(opts)](#RED.settings.removeUserKey) ⇒ <code>Promise</code>
+    * [.isStarted(opts)](#RED.isStarted) ⇒ <code>Promise.&lt;Boolean&gt;</code>
+    * [.version(opts)](#RED.version) ⇒ <code>Promise.&lt;String&gt;</code>
+
+<a name="RED.comms"></a>
+
+### RED.comms : <code>object</code>
+**Kind**: static namespace of [<code>RED</code>](#RED)  
+
+* [.comms](#RED.comms) : <code>object</code>
+    * [.addConnection(opts)](#RED.comms.addConnection) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.removeConnection(opts)](#RED.comms.removeConnection) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.subscribe(opts)](#RED.comms.subscribe) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.unsubscribe(opts)](#RED.comms.unsubscribe) ⇒ <code>Promise.&lt;Object&gt;</code>
+
+<a name="RED.comms.addConnection"></a>
+
+#### comms.addConnection(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Registers a new comms connection
+
+**Kind**: static method of [<code>comms</code>](#RED.comms)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.client | [<code>CommsConnection</code>](#CommsConnection) | the client connection |
+
+<a name="RED.comms.removeConnection"></a>
+
+#### comms.removeConnection(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Unregisters a comms connection
+
+**Kind**: static method of [<code>comms</code>](#RED.comms)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.client | [<code>CommsConnection</code>](#CommsConnection) | the client connection |
+
+<a name="RED.comms.subscribe"></a>
+
+#### comms.subscribe(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Subscribes a comms connection to a given topic. Currently, all clients get
+automatically subscribed to everything and cannot unsubscribe. Sending a subscribe
+request will trigger retained messages to be sent.
+
+**Kind**: static method of [<code>comms</code>](#RED.comms)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.client | [<code>CommsConnection</code>](#CommsConnection) | the client connection |
+| opts.topic | <code>String</code> | the topic to subscribe to |
+
+<a name="RED.comms.unsubscribe"></a>
+
+#### comms.unsubscribe(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+TODO: Unsubscribes a comms connection from a given topic
+
+**Kind**: static method of [<code>comms</code>](#RED.comms)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.client | [<code>CommsConnection</code>](#CommsConnection) | the client connection |
+| opts.topic | <code>String</code> | the topic to unsubscribe from |
+
+<a name="RED.flows"></a>
+
+### RED.flows : <code>object</code>
+**Kind**: static namespace of [<code>RED</code>](#RED)  
+
+* [.flows](#RED.flows) : <code>object</code>
+    * [.getFlows(opts)](#RED.flows.getFlows) ⇒ [<code>Promise.&lt;Flows&gt;</code>](#Flows)
+    * [.setFlows(opts)](#RED.flows.setFlows) ⇒ [<code>Promise.&lt;Flows&gt;</code>](#Flows)
+    * [.addFlow(opts)](#RED.flows.addFlow) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.getFlow(opts)](#RED.flows.getFlow) ⇒ [<code>Promise.&lt;Flow&gt;</code>](#Flow)
+    * [.updateFlow(opts)](#RED.flows.updateFlow) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.deleteFlow(opts)](#RED.flows.deleteFlow) ⇒ <code>Promise</code>
+    * [.getNodeCredentials(opts)](#RED.flows.getNodeCredentials) ⇒ <code>Promise.&lt;Object&gt;</code>
+
+<a name="RED.flows.getFlows"></a>
+
+#### flows.getFlows(opts) ⇒ [<code>Promise.&lt;Flows&gt;</code>](#Flows)
+Gets the current flow configuration
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: [<code>Promise.&lt;Flows&gt;</code>](#Flows) - - the active flow configuration  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.flows.setFlows"></a>
+
+#### flows.setFlows(opts) ⇒ [<code>Promise.&lt;Flows&gt;</code>](#Flows)
+Sets the current flow configuration
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: [<code>Promise.&lt;Flows&gt;</code>](#Flows) - - the active flow configuration  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.flows.addFlow"></a>
+
+#### flows.addFlow(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Adds a flow configuration
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the id of the added flow  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.flow | <code>Object</code> | the flow to add |
+
+<a name="RED.flows.getFlow"></a>
+
+#### flows.getFlow(opts) ⇒ [<code>Promise.&lt;Flow&gt;</code>](#Flow)
+Gets an individual flow configuration
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: [<code>Promise.&lt;Flow&gt;</code>](#Flow) - - the active flow configuration  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>Object</code> | the id of the flow to retrieve |
+
+<a name="RED.flows.updateFlow"></a>
+
+#### flows.updateFlow(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Updates an existing flow configuration
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the id of the updated flow  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>Object</code> | the id of the flow to update |
+| opts.flow | <code>Object</code> | the flow configuration |
+
+<a name="RED.flows.deleteFlow"></a>
+
+#### flows.deleteFlow(opts) ⇒ <code>Promise</code>
+Deletes a flow
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: <code>Promise</code> - - resolves if successful  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>Object</code> | the id of the flow to delete |
+
+<a name="RED.flows.getNodeCredentials"></a>
+
+#### flows.getNodeCredentials(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets the safe credentials for a node
+
+**Kind**: static method of [<code>flows</code>](#RED.flows)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the safe credentials  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.type | <code>String</code> | the node type to return the credential information for |
+| opts.id | <code>String</code> | the node id |
+
+<a name="RED.library"></a>
+
+### RED.library : <code>object</code>
+**Kind**: static namespace of [<code>RED</code>](#RED)  
+
+* [.library](#RED.library) : <code>object</code>
+    * [.getEntry(opts)](#RED.library.getEntry) ⇒ <code>Promise.&lt;(String\|Object)&gt;</code>
+    * [.saveEntry(opts)](#RED.library.saveEntry) ⇒ <code>Promise</code>
+    * [.getEntries(opts)](#RED.library.getEntries) ⇒ <code>Promise.&lt;Object&gt;</code>
+
+<a name="RED.library.getEntry"></a>
+
+#### library.getEntry(opts) ⇒ <code>Promise.&lt;(String\|Object)&gt;</code>
+Gets an entry from the library.
+
+**Kind**: static method of [<code>library</code>](#RED.library)  
+**Returns**: <code>Promise.&lt;(String\|Object)&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.type | <code>String</code> | the type of entry |
+| opts.path | <code>String</code> | the path of the entry |
+
+<a name="RED.library.saveEntry"></a>
+
+#### library.saveEntry(opts) ⇒ <code>Promise</code>
+Saves an entry to the library
+
+**Kind**: static method of [<code>library</code>](#RED.library)  
+**Returns**: <code>Promise</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.type | <code>String</code> | the type of entry |
+| opts.path | <code>String</code> | the path of the entry |
+| opts.meta | <code>Object</code> | any meta data associated with the entry |
+| opts.body | <code>String</code> | the body of the entry |
+
+<a name="RED.library.getEntries"></a>
+
+#### library.getEntries(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Returns a complete listing of all entries of a given type in the library.
+
+**Kind**: static method of [<code>library</code>](#RED.library)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the entry listing  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.type | <code>String</code> | the type of entry |
+
+<a name="RED.nodes"></a>
+
+### RED.nodes : <code>object</code>
+**Kind**: static namespace of [<code>RED</code>](#RED)  
+
+* [.nodes](#RED.nodes) : <code>object</code>
+    * [.getNodeInfo(opts)](#RED.nodes.getNodeInfo) ⇒ <code>Promise.&lt;NodeInfo&gt;</code>
+    * [.getNodeList(opts)](#RED.nodes.getNodeList) ⇒ <code>Promise.&lt;NodeList&gt;</code>
+    * [.getNodeConfig(opts)](#RED.nodes.getNodeConfig) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.getNodeConfigs(opts)](#RED.nodes.getNodeConfigs) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.getModuleInfo(opts)](#RED.nodes.getModuleInfo) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+    * [.addModule(opts)](#RED.nodes.addModule) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+    * [.removeModule(opts)](#RED.nodes.removeModule) ⇒ <code>Promise</code>
+    * [.setModuleState(opts)](#RED.nodes.setModuleState) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+    * [.setNodeSetState(opts)](#RED.nodes.setNodeSetState) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+    * [.getIconList(opts)](#RED.nodes.getIconList) ⇒ <code>Promise.&lt;IconList&gt;</code>
+    * [.getIcon(opts)](#RED.nodes.getIcon) ⇒ <code>Promise.&lt;Buffer&gt;</code>
+
+<a name="RED.nodes.getNodeInfo"></a>
+
+#### nodes.getNodeInfo(opts) ⇒ <code>Promise.&lt;NodeInfo&gt;</code>
+Gets the info of an individual node set
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;NodeInfo&gt;</code> - - the node information  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the node set to return |
+
+<a name="RED.nodes.getNodeList"></a>
+
+#### nodes.getNodeList(opts) ⇒ <code>Promise.&lt;NodeList&gt;</code>
+Gets the list of node modules installed in the runtime
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;NodeList&gt;</code> - - the list of node modules  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.nodes.getNodeConfig"></a>
+
+#### nodes.getNodeConfig(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Gets an individual node's html content
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the node html content  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the node set to return |
+| opts.lang | <code>String</code> | the locale language to return |
+
+<a name="RED.nodes.getNodeConfigs"></a>
+
+#### nodes.getNodeConfigs(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Gets all node html content
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the node html content  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.lang | <code>String</code> | the locale language to return |
+
+<a name="RED.nodes.getModuleInfo"></a>
+
+#### nodes.getModuleInfo(opts) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+Gets the info of a node module
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;ModuleInfo&gt;</code> - - the node module info  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.module | <code>String</code> | the id of the module to return |
+
+<a name="RED.nodes.addModule"></a>
+
+#### nodes.addModule(opts) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+Install a new module into the runtime
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;ModuleInfo&gt;</code> - - the node module info  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.module | <code>String</code> | the id of the module to install |
+| opts.version | <code>String</code> | (optional) the version of the module to install |
+
+<a name="RED.nodes.removeModule"></a>
+
+#### nodes.removeModule(opts) ⇒ <code>Promise</code>
+Removes a module from the runtime
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.module | <code>String</code> | the id of the module to remove |
+
+<a name="RED.nodes.setModuleState"></a>
+
+#### nodes.setModuleState(opts) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+Enables or disables a module in the runtime
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;ModuleInfo&gt;</code> - - the module info object  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.module | <code>String</code> | the id of the module to enable or disable |
+| opts.enabled | <code>String</code> | whether the module should be enabled or disabled |
+
+<a name="RED.nodes.setNodeSetState"></a>
+
+#### nodes.setNodeSetState(opts) ⇒ <code>Promise.&lt;ModuleInfo&gt;</code>
+Enables or disables a n individual node-set in the runtime
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;ModuleInfo&gt;</code> - - the module info object  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the node-set to enable or disable |
+| opts.enabled | <code>String</code> | whether the module should be enabled or disabled |
+
+<a name="RED.nodes.getIconList"></a>
+
+#### nodes.getIconList(opts) ⇒ <code>Promise.&lt;IconList&gt;</code>
+Gets the list of all icons available in the modules installed within the runtime
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;IconList&gt;</code> - - the list of all icons  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.nodes.getIcon"></a>
+
+#### nodes.getIcon(opts) ⇒ <code>Promise.&lt;Buffer&gt;</code>
+Gets a node icon
+
+**Kind**: static method of [<code>nodes</code>](#RED.nodes)  
+**Returns**: <code>Promise.&lt;Buffer&gt;</code> - - the icon file as a Buffer  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.module | <code>String</code> | the id of the module requesting the icon |
+| opts.icon | <code>String</code> | the name of the icon |
+
+<a name="RED.projects"></a>
+
+### RED.projects : <code>object</code>
+**Kind**: static namespace of [<code>RED</code>](#RED)  
+
+* [.projects](#RED.projects) : <code>object</code>
+    * [.listProjects(opts)](#RED.projects.listProjects) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.createProject(opts)](#RED.projects.createProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.initialiseProject(opts)](#RED.projects.initialiseProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getActiveProject(opts)](#RED.projects.getActiveProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.setActiveProject(opts)](#RED.projects.setActiveProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getProject(opts)](#RED.projects.getProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.updateProject(opts)](#RED.projects.updateProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.deleteProject(opts)](#RED.projects.deleteProject) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getStatus(opts)](#RED.projects.getStatus) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getBranches(opts)](#RED.projects.getBranches) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getBranchStatus(opts)](#RED.projects.getBranchStatus) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.setBranch(opts)](#RED.projects.setBranch) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.deleteBranch(opts)](#RED.projects.deleteBranch) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.commit(opts)](#RED.projects.commit) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getCommit(opts)](#RED.projects.getCommit) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getCommits(opts)](#RED.projects.getCommits) ⇒ <code>Promise.&lt;Array&gt;</code>
+    * [.abortMerge(opts)](#RED.projects.abortMerge) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.resolveMerge(opts)](#RED.projects.resolveMerge) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getFiles(opts)](#RED.projects.getFiles) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getFile(opts)](#RED.projects.getFile) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.stageFile(opts)](#RED.projects.stageFile) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.unstageFile(opts)](#RED.projects.unstageFile) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.revertFile(opts)](#RED.projects.revertFile) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getFileDiff(opts)](#RED.projects.getFileDiff) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getRemotes(opts)](#RED.projects.getRemotes) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.addRemote(opts)](#RED.projects.addRemote) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.removeRemote(opts)](#RED.projects.removeRemote) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.updateRemote(opts)](#RED.projects.updateRemote) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.pull(opts)](#RED.projects.pull) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.push(opts)](#RED.projects.push) ⇒ <code>Promise.&lt;Object&gt;</code>
+
+<a name="RED.projects.listProjects"></a>
+
+#### projects.listProjects(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+List projects known to the runtime
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.projects.createProject"></a>
+
+#### projects.createProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Create a new project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.project | <code>Object</code> | the project information |
+
+<a name="RED.projects.initialiseProject"></a>
+
+#### projects.initialiseProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Initialises an empty project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project to initialise |
+| opts.project | <code>Object</code> | the project information |
+
+<a name="RED.projects.getActiveProject"></a>
+
+#### projects.getActiveProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets the active project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the active project  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.projects.setActiveProject"></a>
+
+#### projects.setActiveProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project to activate |
+
+<a name="RED.projects.getProject"></a>
+
+#### projects.getProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets a projects metadata
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the project metadata  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project to get |
+
+<a name="RED.projects.updateProject"></a>
+
+#### projects.updateProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Updates the metadata of an existing project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project to update |
+| opts.project | <code>Object</code> | the project information |
+
+<a name="RED.projects.deleteProject"></a>
+
+#### projects.deleteProject(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Deletes a project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project to update |
+
+<a name="RED.projects.getStatus"></a>
+
+#### projects.getStatus(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets current git status of a project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the project status  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.remote | <code>Boolean</code> | whether to include status of remote repos |
+
+<a name="RED.projects.getBranches"></a>
+
+#### projects.getBranches(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Get a list of local branches
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - a list of the local branches  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.remote | <code>Boolean</code> | whether to return remote branches (true) or local (false) |
+
+<a name="RED.projects.getBranchStatus"></a>
+
+#### projects.getBranchStatus(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets the status of a branch
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the status of the branch  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.branch | <code>String</code> | the name of the branch |
+
+<a name="RED.projects.setBranch"></a>
+
+#### projects.setBranch(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Sets the current local branch
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.branch | <code>String</code> | the name of the branch |
+| opts.create | <code>Boolean</code> | whether to create the branch if it doesn't exist |
+
+<a name="RED.projects.deleteBranch"></a>
+
+#### projects.deleteBranch(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Deletes a branch
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.branch | <code>String</code> | the name of the branch |
+| opts.force | <code>Boolean</code> | whether to force delete |
+
+<a name="RED.projects.commit"></a>
+
+#### projects.commit(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Commits the current staged files
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.message | <code>String</code> | the message to associate with the commit |
+
+<a name="RED.projects.getCommit"></a>
+
+#### projects.getCommit(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets the details of a single commit
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the commit details  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.sha | <code>String</code> | the sha of the commit to return |
+
+<a name="RED.projects.getCommits"></a>
+
+#### projects.getCommits(opts) ⇒ <code>Promise.&lt;Array&gt;</code>
+Gets the commit history of the project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Array&gt;</code> - - an array of commits  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.limit | <code>String</code> | limit how many to return |
+| opts.before | <code>String</code> | id of the commit to work back from |
+
+<a name="RED.projects.abortMerge"></a>
+
+#### projects.abortMerge(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Abort an in-progress merge
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+
+<a name="RED.projects.resolveMerge"></a>
+
+#### projects.resolveMerge(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Resolves a merge conflict
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.path | <code>String</code> | the path of the file being merged |
+| opts.resolutions | <code>String</code> | how to resolve the merge conflict |
+
+<a name="RED.projects.getFiles"></a>
+
+#### projects.getFiles(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets a listing of the files in the project
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the file listing  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+
+<a name="RED.projects.getFile"></a>
+
+#### projects.getFile(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Gets the contents of a file
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the content of the file  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.path | <code>String</code> | the path of the file |
+| opts.tree | <code>String</code> | the version control tree to use |
+
+<a name="RED.projects.stageFile"></a>
+
+#### projects.stageFile(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.path | <code>String</code> \| <code>Array</code> | the path of the file, or an array of paths |
+
+<a name="RED.projects.unstageFile"></a>
+
+#### projects.unstageFile(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.path | <code>String</code> | the path of the file. If not set, all staged files are unstaged |
+
+<a name="RED.projects.revertFile"></a>
+
+#### projects.revertFile(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Reverts changes to a file back to its commited version
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.path | <code>String</code> | the path of the file |
+
+<a name="RED.projects.getFileDiff"></a>
+
+#### projects.getFileDiff(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Get the diff of a file
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the requested diff  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.path | <code>String</code> | the path of the file |
+| opts.type | <code>String</code> | the type of diff |
+
+<a name="RED.projects.getRemotes"></a>
+
+#### projects.getRemotes(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets a list of the project remotes
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - a list of project remotes  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+
+<a name="RED.projects.addRemote"></a>
+
+#### projects.addRemote(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.remote | <code>Object</code> | the remote metadata |
+| opts.remote.name | <code>String</code> | the name of the remote |
+| opts.remote.url | <code>String</code> | the url of the remote |
+
+<a name="RED.projects.removeRemote"></a>
+
+#### projects.removeRemote(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Remove a project remote
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.remote | <code>String</code> | the name of the remote |
+
+<a name="RED.projects.updateRemote"></a>
+
+#### projects.updateRemote(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.remote | <code>Object</code> | the remote metadata |
+| opts.remote.name | <code>String</code> | the name of the remote |
+
+<a name="RED.projects.pull"></a>
+
+#### projects.pull(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Pull changes from the remote
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.projects.push"></a>
+
+#### projects.push(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Push changes to a remote
+
+**Kind**: static method of [<code>projects</code>](#RED.projects)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - resolves when complete  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | <code>String</code> | the id of the project |
+| opts.remote | <code>String</code> | the name of the remote |
+| opts.track | <code>String</code> | whether to set the remote as the upstream |
+
+<a name="RED.settings"></a>
+
+### RED.settings : <code>object</code>
+**Kind**: static namespace of [<code>RED</code>](#RED)  
+
+* [.settings](#RED.settings) : <code>object</code>
+    * [.getRuntimeSettings(opts)](#RED.settings.getRuntimeSettings) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getUserSettings(opts)](#RED.settings.getUserSettings) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.updateUserSettings(opts)](#RED.settings.updateUserSettings) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getUserKeys(opts)](#RED.settings.getUserKeys) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getUserKey(opts)](#RED.settings.getUserKey) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.generateUserKey(opts)](#RED.settings.generateUserKey) ⇒ <code>Promise.&lt;String&gt;</code>
+    * [.removeUserKey(opts)](#RED.settings.removeUserKey) ⇒ <code>Promise</code>
+
+<a name="RED.settings.getRuntimeSettings"></a>
+
+#### settings.getRuntimeSettings(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets the runtime settings object
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the runtime settings  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.settings.getUserSettings"></a>
+
+#### settings.getUserSettings(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets an individual user's settings object
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the user settings  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.settings.updateUserSettings"></a>
+
+#### settings.updateUserSettings(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Updates an individual user's settings object.
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the user settings  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.settings | <code>Object</code> | the updates to the user settings |
+
+<a name="RED.settings.getUserKeys"></a>
+
+#### settings.getUserKeys(opts) ⇒ <code>Promise.&lt;Object&gt;</code>
+Gets a list of a user's ssh keys
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise.&lt;Object&gt;</code> - - the user's ssh keys  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.settings.getUserKey"></a>
+
+#### settings.getUserKey(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Gets a user's ssh public key
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the user's ssh public key  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | [<code>User</code>](#User) | the id of the key to return |
+
+<a name="RED.settings.generateUserKey"></a>
+
+#### settings.generateUserKey(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Generates a new ssh key pair
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the id of the generated key  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.name | [<code>User</code>](#User) | the id of the key to return |
+| opts.password | [<code>User</code>](#User) | (optional) the password for the key pair |
+| opts.comment | [<code>User</code>](#User) | (option) a comment to associate with the key pair |
+| opts.size | [<code>User</code>](#User) | (optional) the size of the key. Default: 2048 |
+
+<a name="RED.settings.removeUserKey"></a>
+
+#### settings.removeUserKey(opts) ⇒ <code>Promise</code>
+Deletes a user's ssh key pair
+
+**Kind**: static method of [<code>settings</code>](#RED.settings)  
+**Returns**: <code>Promise</code> - - resolves when deleted  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+| opts.id | [<code>User</code>](#User) | the id of the key to delete |
+
+<a name="RED.isStarted"></a>
+
+### RED.isStarted(opts) ⇒ <code>Promise.&lt;Boolean&gt;</code>
+Returns whether the runtime is started
+
+**Kind**: static method of [<code>RED</code>](#RED)  
+**Returns**: <code>Promise.&lt;Boolean&gt;</code> - - whether the runtime is started  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="RED.version"></a>
+
+### RED.version(opts) ⇒ <code>Promise.&lt;String&gt;</code>
+Returns version number of the runtime
+
+**Kind**: static method of [<code>RED</code>](#RED)  
+**Returns**: <code>Promise.&lt;String&gt;</code> - - the runtime version number  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| opts | <code>Object</code> |  |
+| opts.user | [<code>User</code>](#User) | the user calling the api |
+
+<a name="CommsConnection"></a>
+
+## CommsConnection : <code>object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| session | <code>string</code> | a unique session identifier |
+| user | <code>Object</code> | the user associated with the connection |
+| send | <code>function</code> | publish a message to the connection |
+
+<a name="Flows"></a>
+
+## Flows : <code>object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| rev | <code>string</code> | the flow revision identifier |
+| flows | <code>Array</code> | the flow configuration, an array of node configuration objects |
+
+<a name="Flow"></a>
+
+## Flow : <code>object</code>
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| id | <code>string</code> | the flow identifier |
+| label | <code>string</code> | a label for the flow |
+| nodes | <code>Array</code> | an array of node configuration objects |
+
+<a name="User"></a>
+
+## User : <code>object</code>
+A user accessing the API
+
+**Kind**: global typedef  
+
+
