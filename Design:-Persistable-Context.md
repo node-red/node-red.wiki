@@ -326,3 +326,75 @@ Currently,`keys()` needs no arguments. How we get all keys in the external stora
 >> NOL: Agreed - number 1. The change to `keys()` syntax is only for persistable context users and just part of the new api it provides.
 </details>
 
+## API Design
+
+## Problem: asynchronous access to context.
+
+> NOL: I can't remember if we discussed this previously. But looking at it now, this is a big problem we need to solve now before committing to any particular API. What we have planned will not work in an asynchronous way.
+
+For any plugin that accesses data remotely, the get/set functions must be able to complete asynchronously. This is a problem as the current api we expose in the Function node is synchronous:
+
+    var value = flow.get("counter");
+
+The plan to minimise the changes by just using the key name to identify if persistable context should be used or not won't work. We cannot change `.get/.set` to work asynchronously as that will break all existing users.
+
+So we have to go back over the api design. 😿 
+
+Either:
+
+1. a separate object (`context`, `flow`, `global`, *`something`*) that provides the async functions
+
+2. separate functions on the existing objects:
+
+    flow.somethingGet("$foo.bar").then(function(value) {
+    });
+
+Whatever the answer, it will involve a promise that resolves asynchronously. That can mean code turns into lots of nested promises.
+
+*When* we decide to drop support for Node 6, we can use `async/await` in the Function node:
+
+    var value = await flow.get("counter");
+
+Which gets it back to looking more sensible.
+
+
+### ContextStorage Plugin API
+
+A module that provides a ContextStorage implementation must export a single function that can be used to get new instance of the plugin:
+
+    module.exports = function(config) {
+        // returns a new instance of ContextStorage using the provided config
+    }
+
+Which means, for example, the `localfilesystem` plugin would be created by:
+
+    var filePlugin = require("./localfilesystem");
+    var filePluginInstance = filePlugin(config);
+
+Although we haven't identified the API for within the Function node, here is my proposed API for a storage plugin - that uses promises on all of the functions to allow any of them to run asynchronously. It also introduces an `open` and `close` function to allow for any setup and tear down of database connections etc.
+
+#### `ContextStorage.open()` ⇒ `Promise`
+  
+Called when the plugin is initialised. Allows it to perform any actions needed before it can start handling get/set requests.
+
+Returns a promise which resolves when the plugin is ready.
+
+#### `ContextStorage.close()` ⇒ `Promise`
+    
+Called when the plugin is no longer needed, for example, Node-RED is stopping.
+
+Returns a promise which resolves when the plugin is closed.
+
+#### `ContextStorage.get(scope,key)` ⇒ `Promise<value>`
+
+Retrieves a value for a given key under a given scope. **Note**: scope/key have swapped compared to the current PR
+
+
+#### `ContextStorage.set(scope,key,value)` ⇒ `Promise`
+
+Sets a value for a given key under a given scope. **Note**: scope/key have swapped compared to the current PR
+
+#### `ContextStorage.delete(scope)` ⇒ `Promise`
+
+Deletes all context for a given scope.
+
