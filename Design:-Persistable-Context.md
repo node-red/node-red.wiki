@@ -77,10 +77,14 @@ The node module used to provide context storage. Node-RED will provide a limited
 * **config**  
 The value set in the config is passed to the plugin. These items are defined by the plugin developer.  
 
+> NOL (17/5): In our discussion this week, it was suggested it should be possible to have multiple instances of any storage module. For example a 'local redis' and a 'remote redis'. That means the API a ContextStorage plugin provides must support multiple instances existing - which is different to the existing Storage API which only allows one instance to exist. We need to define this API here and update the Pull Request to match.
+
+
 #### `default` identifier    
 `default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
 
 <details><summary><b>Discussion</b></summary>
+
 > DCJ: Should the default just have a name  - and just point to the named section ? eg
 
     redis: { module: "redis.... },
@@ -122,11 +126,13 @@ To support all of the above cases, when the imported flow contains a persistable
 1. if the identifier is defined, use the context storage.
 2. if the identifier is not defined but `default` identifier is defined, use the default context storage.
 <details><summary><b>Discussion</b></summary>
+
 > DCJ: In this case - what happens if the default doesn't support a feature (like 'run(...') ? We should warn at least if not exact match. 
 >> KN: Then we have no clue how to handle the instruction. So we should throw an error.
 </details>
 3. if neither the identifier nor a `default` identifier are not defined, throw an error.
 <details><summary><b>Discussion</b></summary>
+
 > DCJ: Yes not running but ideally still able to edit/correct the error if possible.
 >> KN: If a user does not specify `default` identifier, it means they declare that they want to receive an error instead of doing something. So I think that just throwing an error with an appropriate error message would be fine.
 >>> NOL: To be clear - this only applies if they have `contextStorage` in their settings, but no `default` config within it?
@@ -244,6 +250,7 @@ $HOME/.node-red/contexts
 
 `Object` can be stored in current memory context, but most external storage cannot handle `Object` as it is. So Node-RED or plugin should serialize/deserialize `Object`.
 <details><summary><b>Discussion</b></summary>
+
 > HU: Persistable Context serializes/deserializes `Objects` using JSON.  
 >     If there are some problems, we will consider how solve those.
 >> DCJ - Agreed for version 1
@@ -257,10 +264,12 @@ var onj = {"bar":1};
 flow.set("foo", obj);
 flow.get("foo.bar"); // return 1
 ```
+<details><summary><b>Discussion</b></summary>
+
 > HU: Persistable Context do not support this.  
 >     If there are some problems, we will consider how solve those.
 >> DCJ - Agreed for version 1. 
-
+</details>
 #### Key name of default storage
 
 In the case that `file` is not declared but `default` is declared on contextStorage, if a context data is specified like `$file.count`, Node-RED stores the key name in the default storage.
@@ -281,6 +290,7 @@ My proposal is as follows. Do you agree with this option?
   - Choose the option 2.
   - Encourage a unique key name by writing it on design note.
 <details><summary><b>Discussion</b></summary>
+
 > NOL: agreed - fall back to the `default` store, and remove the store name from the key. I think having multiple storage plugins will be rare, so this is an very much an edge case.
 </details>
 
@@ -311,6 +321,7 @@ Currently,`keys()` needs no arguments. How we get all keys in the external stora
       * Cons: You cannot get keys from the external storage by `keys()`  
 
 <details><summary><b>Discussion</b></summary>
+
 > HU: I prefer number 1. I think that the cons is small impact same as set/get.
 >> NOL: Agreed - number 1. The change to `keys()` syntax is only for persistable context users and just part of the new api it provides.
 </details>
