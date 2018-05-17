@@ -66,20 +66,21 @@ contextStorage : {
         }
     }
     // you can use `file` as the `default`.
-    // defalut: "file"
+    // default: "file"
 }
 ```
 
 * **identifier**  
-The identifier is used to identify which plugin to use on Node-RED.
+The identifier is used within a flow to identify which plugin a particular context request should use.
 * **module**  
-The module is used by the identifier. It is required in Node-RED.  
+The node module used to provide context storage. Node-RED will provide a limited set of built-in modules - initially only `memory` and `localfilesystem` - which can be set here by name. 3rd-party context storage plugins would be provided here by `require`-ing them directly in the settings file and setting `module` to an instance of the plugin
 * **config**  
 The value set in the config is passed to the plugin. These items are defined by the plugin developer.  
 
 #### `default` identifier    
 `default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
 
+<details><summary><b>Discussion</b></summary>
 > DCJ: Should the default just have a name  - and just point to the named section ? eg
 
     redis: { module: "redis.... },
@@ -108,6 +109,8 @@ The value set in the config is passed to the plugin. These items are defined by 
 >>>
 >>> DCJ: And if entire contextStorage section missing (as-in an upgrade where user hasn't edited settings.js) then use memory.
 >>>> KN: OK. I understand that we should distinguish the case between case 3 and the case that no contextStorage section exists. I added another scenario.
+</details>
+
 
 There are four different scenarios when importing a flow that uses context storage.
 1. A user wants to run the flow as is by settings a context storage appropriately.
@@ -118,13 +121,17 @@ There are four different scenarios when importing a flow that uses context stora
 To support all of the above cases, when the imported flow contains a persistable context:
 1. if the identifier is defined, use the context storage.
 2. if the identifier is not defined but `default` identifier is defined, use the default context storage.
+<details><summary><b>Discussion</b></summary>
 > DCJ: In this case - what happens if the default doesn't support a feature (like 'run(...') ? We should warn at least if not exact match. 
 >> KN: Then we have no clue how to handle the instruction. So we should throw an error.
+</details>
 3. if neither the identifier nor a `default` identifier are not defined, throw an error.
+<details><summary><b>Discussion</b></summary>
 > DCJ: Yes not running but ideally still able to edit/correct the error if possible.
 >> KN: If a user does not specify `default` identifier, it means they declare that they want to receive an error instead of doing something. So I think that just throwing an error with an appropriate error message would be fine.
 >>> NOL: To be clear - this only applies if they have `contextStorage` in their settings, but no `default` config within it?
 >>>> KN: Yes, that's right. I've added a table below to clarify the conditions.
+</details>
 4. if the entire contextStorage section is missing in settings.js, use `memory` module (same as the current context).
 
 The table below shows the settting of `settings.js` for each case above.
@@ -164,7 +171,7 @@ It executes plugin specific function passed in the argument `command`.
 　　The LocalFileSystem plugin is one of the bundle plugins for Persistable Context.  
 　　This plugin stores context to Local File System.
 
-<details>
+<details><summary><b>Description of LocalFileSystem functionality</b></summary>
 
 ### Directory Structure
 ```
@@ -236,9 +243,11 @@ $HOME/.node-red/contexts
 #### Serializing/Deserializsing JavaScript Objects  
 
 `Object` can be stored in current memory context, but most external storage cannot handle `Object` as it is. So Node-RED or plugin should serialize/deserialize `Object`.
+<details><summary><b>Discussion</b></summary>
 > HU: Persistable Context serializes/deserializes `Objects` using JSON.  
 >     If there are some problems, we will consider how solve those.
 >> DCJ - Agreed for version 1
+</details>
  
 #### Directly accessing Object property
 
@@ -271,8 +280,9 @@ Cons: If a user uses a same key name for the different storages, name conflictio
 My proposal is as follows. Do you agree with this option?
   - Choose the option 2.
   - Encourage a unique key name by writing it on design note.
-
+<details><summary><b>Discussion</b></summary>
 > NOL: agreed - fall back to the `default` store, and remove the store name from the key. I think having multiple storage plugins will be rare, so this is an very much an edge case.
+</details>
 
 #### How to get keys in the external storage
 In [Usage](#usage),
@@ -300,5 +310,8 @@ Currently,`keys()` needs no arguments. How we get all keys in the external stora
       * Pros: You can use `keys()` with no arguments as before.
       * Cons: You cannot get keys from the external storage by `keys()`  
 
+<details><summary><b>Discussion</b></summary>
 > HU: I prefer number 1. I think that the cons is small impact same as set/get.
 >> NOL: Agreed - number 1. The change to `keys()` syntax is only for persistable context users and just part of the new api it provides.
+</details>
+
