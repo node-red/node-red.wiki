@@ -346,8 +346,8 @@ Either:
 
 2. separate functions on the existing objects:
 
-    flow.somethingGet("$foo.bar").then(function(value) {
-    });
+        flow.somethingGet("$foo.bar").then(function(value) {
+        });
 
 Whatever the answer, it will involve a promise that resolves asynchronously. That can mean code turns into lots of nested promises.
 
