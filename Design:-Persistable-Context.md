@@ -349,8 +349,8 @@ If we add a new top-level object for accessing the persistent store, we break al
 
 Having gone through various options on paper, I have reached the following proposal:
 
-> If the key passed to .get or .set starts with a `$`, then return a Promise and complete asynchronously.
-> Otherwise, complete synchronously as it does already.
+ 1. If the key passed to `.get` or `.set` is a persistable key (as defined above), then return a Promise and complete asynchronously.
+ 2. Otherwise, complete synchronously as it does already.
 
 It isn't ideal; returning different things under different circumstances is not very nice. But I simply can't see how else to handle it and meet all the requirements.
 
