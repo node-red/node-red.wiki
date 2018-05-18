@@ -340,20 +340,23 @@ The plan to minimise the changes by just using the key name to identify if persi
 
 So we have to go back over the api design. 😿 
 
-Either:
+The current proposal was chosen as it met lots of requirements:
 
-1. a separate object (`context`, `flow`, `global`, *`something`*) that provides the async functions
+ - it didn't add new objects/functions for a user to understand
+ - it put the choice of store in to the key name - which means the TypedInput for flow/global just works
 
-2. separate functions on the existing objects:
+If we add a new top-level object for accessing the persistent store, we break all of those requirements; its more api for a user to understand *and* the TypedInput would need more options to cover it.
 
-        flow.somethingGet("$foo.bar").then(function(value) {
-        });
+Having gone through various options on paper, I have reached the following proposal:
 
-Whatever the answer, it will involve a promise that resolves asynchronously. That can mean code turns into lots of nested promises.
+> If the key passed to .get or .set starts with a `$`, then return a Promise and complete asynchronously.
+> Otherwise, complete synchronously as it does already.
 
-*When* we decide to drop support for Node 6, we can use `async/await` in the Function node:
+It isn't ideal; returning different things under different circumstances is not very nice. But I simply can't see how else to handle it and meet all the requirements.
 
-    var value = await flow.get("counter");
+As an aside, *when* we drop support for Node 6, we can wrap the Function node as an async Function so the `await` keyword can be used:
+
+    var value = await flow.get("$.counter");
 
 Which gets it back to looking more sensible.
 
