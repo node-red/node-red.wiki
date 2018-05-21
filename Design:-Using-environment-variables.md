@@ -13,6 +13,8 @@ The basic usability of the `$(ENV_VAR)` approach has issues. It can only be used
 
 ### 0. Update existing env var syntax
 
+_In 0.19 branch_
+
 The current syntax of `$(ENV_VAR)` was loosely inspired by the bash syntax for command substitution. However, JavaScript now supports [Template Literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) that use a subtly different syntax: `${ENV_VAR}`
 
 The difference between `$()` and `${}` is a potential source of confusion to new users.
@@ -20,6 +22,8 @@ The difference between `$()` and `${}` is a potential source of confusion to new
 The proposal here is to deprecate (but still support where it's already used) the `$()` syntax in favour of `${}`.
 
 ### 1. Add envvar as option to TypedInput
+
+_In 0.19 branch_
 
 The first step here is to add Environment Variable as one of the pre-defined types in the TypedInput widget. That will make it a first-class configuration option and can be used with any node property. The `RED.utils.setMessageProperty` function can be updated to support env-var lookup - meaning Switch/Change node rules will be able to use them.
 
@@ -43,6 +47,8 @@ We've had an item on the backlog for a long time to allow subflow instances to b
 ![](images/env-var/nr-envvar-subflows.png)
 
 ### 4. Compound env-vars
+
+_In 0.19 branch_
 
 We currently only support using `$(ENV_VAR)` syntax (changing to also support `${ENV_VAR}`) if it is the complete node property - you cannot use `$()` within a longer string. But that would be quite useful to do.
 
