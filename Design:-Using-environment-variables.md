@@ -4,12 +4,12 @@ There are a few other places where we want to enable more flexible configuration
 
 The basic usability of the `$(ENV_VAR)` approach has issues. It can only be used for node properties that are String types. For example, you can't use it within the Change or Switch node rules as the details of each rule are wrapped up into a single JavaScript Object. It's also not an obvious thing - you need to know about it in order to use it.
 
- - [Update existing env var syntax](#0-update-existing-env-var-syntax)
- - [Add envvar as option to TypedInput](#1-add-envvar-as-option-to-typedinput)
- - [Project Settings](#2-project-settings)
- - [Subflow Instance Properties](#3-subflow-instance-properties)
- - [Compound Env Vars](#4-compound-env-vars)
- - [JSONata support for env vars](#5-jsonata-support-for-env-vars)
+ - [x] [Update existing env var syntax](#0-update-existing-env-var-syntax) (_in 0.19 branch_)
+ - [x] [Add envvar as option to TypedInput](#1-add-envvar-as-option-to-typedinput) (_in 0.19 branch_)
+ - [ ] [Project Settings](#2-project-settings)
+ - [ ] [Subflow Instance Properties](#3-subflow-instance-properties)
+ - [x] [Compound Env Vars](#4-compound-env-vars) (_in 0.19 branch_)
+ - [x] [JSONata support for env vars](#5-jsonata-support-for-env-vars) (_in 0.19 branch_)
 
 ### 0. Update existing env var syntax
 
@@ -69,6 +69,8 @@ Both the Project Settings and Subflow Instance properties list would also suppor
 This does mean compound env vars would only be possible using these new features - not in any arbitrary node property `<input>`. But a compound env var could be declared in Project Settings of Subflow Instance Properties which is then available as a simple `${NEW_ENV_VAR}` to use anywhere in the flow.
 
 ### 5. JSONata support for env vars
+
+_In 0.19 branch_
 
 We'll add a new function to our JSONata setup to allow env vars to be retrieved:
 
