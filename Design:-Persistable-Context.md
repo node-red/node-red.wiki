@@ -365,7 +365,7 @@ As an aside, *when* we drop support for Node 6, we can wrap the Function node as
 Which gets it back to looking more sensible.
 
 <details><summary><b>Discussion</b></summary>
-HU:
+> HU:
 If the above proposal is realized, I think that the following count-up codes(Example A) will be changed like Example B to use persistable context in the Function Node.
 Is my understanding correct?
 
@@ -388,15 +388,31 @@ flow.get("#.counter").then(function(counter){
     });
 });
 ```
+
+> nol: yes - I agree it is not very nice, but to support async access to persistable context, there's little choice. When we get to the point of only supporting Node 8 or later, we'll have the option of using async/await. At which point the example becomes:
+
+```
+// Example C: using persistable context with await
+var counter = await flow.get("counter");
+counter += 1;
+await flow.set("counter",counter);
+msg.counter = counter;
+return msg;
+```
+
 If my understanding is correct, I think there are some issues.
 * Current `.get` and `.set` are synchronous, but these will be changed to be asynchronous.
 * It may be difficult to use and understand `Promise` for a user.
+
+> nol: my proposal was that .get/.set continue to return a value when accessing current context. But if their key is for persistable context (begins with a `#`) then they return a promise. I'm not entirely happy about returning different types of things. So happy to explore other options.
 
 Our proposal are the following:
 
 1. If the key passed to `.getAsync` or` .setAsync` is a persistable key, then return a Promise and complete asynchronously.
 2. If the key passed to `.get` or` .set` is a persistable key, then return a value(not a Promise) and complete synchronously.
 3. Otherwise, complete synchronously as it does already.
+
+> nol: there is no way to hide the fact persistable context uses async functions to get/set its values. You cannot use .get/set to return synchronously a value that is provided asynchronously without either using the `await` keyword in your Function, or if we added a compilation step in the Function node that used something like babel to transpile their code.
 
 The following shows the relation of function call at `.get` and `.getAsync`
 
@@ -416,6 +432,57 @@ The following shows the relation of function call at `.get` and `.getAsync`
 +             +<---------------------------+         +<---------------------------+ Plugin    +
 +++++++++++++++    return Promise<value>   +++++++++++    return Promise<value>   +++++++++++++
 ```
+
+### Options
+
+#### Proposal A - overload get/set
+
+ - `.get`/`.set` return synchronously for non-persistable keys
+ - `.get`/`.set` return a Promise for persistable keys (key begins with `#`)
+
+*Pros*
+ - familiar get/set functions
+ - existing TypedInput UI doesn't need changing
+
+*Cons*
+ - inconsistent return type from the same function call.
+
+#### Proposal B - add getAsync/setSync
+
+ - `.get`/`.set` can only be used for non-persistent context. Will throw an error if key begins with `#`. 
+ - `.getAsync`/`.setAsync` used for either normal context or persistable. Returns a Promise.
+
+ *Pros*
+  - separate functions for persistable context - can be async
+  - existing TypedInput UI doesn't need changing - the key still identifies persistable-vs-normal context
+
+ *Cons*
+  - new functions to know about. 
+
+#### Proposal C - add new top-level object
+
+ - Introduce a new top level object for persistable context access - all return Promises
+
+        store.get/set
+        store.flow.get/set
+        store.global.get/set
+
+*Pros*
+ - clear separation of concept - operating on persistent store rather than volatile context
+
+*Cons*
+ - TypedInput UI would need new options to select persistent-vs-normal context
+
+
+### Conclusion
+
+> nol: looking back at my original proposal, (proposal A) I don't like returning different types for different keys. You
+have persuaded me that having separate getAsync/setAsync functions is cleaner (proposal B). The question I still
+have then, is what we call the functions. `getAsync` is an okay name - but I wonder if there is a better name
+that helps a user know its for accessing persistent context.
+
+***
+
 </details>
 
 
