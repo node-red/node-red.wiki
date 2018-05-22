@@ -273,6 +273,7 @@ flow.get("foo.bar"); // return 1
 >     If there are some problems, we will consider how solve those.
 >> DCJ - Agreed for version 1. 
 </details>
+
 #### Key name of default storage
 
 In the case that `file` is not declared but `default` is declared on contextStorage, if a context data is specified like `$file.count`, Node-RED stores the key name in the default storage.
@@ -362,6 +363,60 @@ As an aside, *when* we drop support for Node 6, we can wrap the Function node as
     var value = await flow.get("$.counter");
 
 Which gets it back to looking more sensible.
+
+<details><summary><b>Discussion</b></summary>
+HU:
+If the above proposal is realized, I think that the following count-up codes(Example A) will be changed like Example B to use persistable context in the Function Node.
+Is my understanding correct?
+
+```
+// Example A: use current context
+var counter = flow.get("counter");
+counter += 1;
+flow.set("counter",counter);
+msg.counter = counter;
+return msg;
+```
+
+```
+// Example B: use persistable context
+flow.get("#.counter").then(function(counter){
+    counter += 1;
+    flow.set("#.counter", counter).then(function(){
+        msg.counter = counter;
+        return msg;
+    });
+});
+```
+If my understanding is correct, I think there are some issues.
+* Current `.get` and `.set` are synchronous, but these will be changed to be asynchronous.
+* It may be difficult to use and understand `Promise` for a user.
+
+Our proposal are the following:
+
+1. If the key passed to `.getAsync` or` .setAsync` is a persistable key, then return a Promise and complete asynchronously.
+2. If the key passed to `.get` or` .set` is a persistable key, then return a value(not a Promise) and complete synchronously.
+3. Otherwise, complete synchronously as it does already.
+
+The following shows the relation of function call at `.get` and `.getAsync`
+
+```
++++++++++++++++ flow.get('#.counter') +++++++++++ file.get('flow','counter') +++++++++++++
++             +---------------------->+         +--------------------------->+ LocalFile +
++function node+                       + context +                            + System    +
++             +<----------------------+         +<---------------------------+ Plugin    +
++++++++++++++++    return value(*1)   +++++++++++    return Promise<value>   +++++++++++++
+```
+*1: This value is synchronized in the context with await module like [this](https://www.npmjs.com/package/async-to-sync).
+
+```
++++++++++++++++ flow.getAsync('#.counter') +++++++++++ file.get('flow','counter') +++++++++++++
++             +--------------------------->+         +--------------------------->+ LocalFile +
++function node+                            + context +                            + System    +
++             +<---------------------------+         +<---------------------------+ Plugin    +
++++++++++++++++    return Promise<value>   +++++++++++    return Promise<value>   +++++++++++++
+```
+</details>
 
 
 ### ContextStorage Plugin API
