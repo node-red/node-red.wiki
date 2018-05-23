@@ -21,16 +21,20 @@ Users can use multiple external storages for different purposes.
 ## Usage
 If you want to access the external storage, add the prefix(*) to the key of context data as follows.
 
-(*)prefix(TBD) : `$[identifier].`   
+(*)prefix(TBD) : `#[identifier].`   
 
-   e.g. `$redis.id`
+   e.g. `#redis.id`
 
    `identifier` is optional and defined in settings.js. see [Configuration](#configuration).
 
   If prefix is not added, data in current local memory is accessed.
 
+<details><summary><b>Discussion</b></summary>
 
 > NOL: I am concerned that using `$` is too close to environment variable syntax. Having played with a few alternatives, I propose `#` as the prefix. Please let me know what you think.
+>> HU: I agreed, a user may be confused using '$'. `flow.set("$file.id", $("id"))`
+>> I changed prefix from `$` to `#` in design note.
+</details>
 
 ### how to use in function node
 ![function](https://github.com/node-red-hitachi/node-red/wiki/images/inFunction.png)
@@ -84,7 +88,7 @@ The value set in the config is passed to the plugin. These items are defined by 
 
 
 #### `default` identifier    
-`default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
+`default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `#.key` (also can be used with `#default.key`).  
 
 <details><summary><b>Discussion</b></summary>
 
@@ -153,11 +157,11 @@ The table below shows the settting of `settings.js` for each case above.
 | 4    | Not exist | N/A       | N/A       | Use `memory` module |
 
 ### Special case
-* **$file**  
+* **#file**  
 If a dot is not specified, it is treated as a normal key without persistable context.
-* **$file.**  
+* **#file.**  
 If a key is omitted, throw an error.
-* **$_.key**  
+* **#_.key**  
 "_" is a reserved name. It is treated as a memory context.
 
 ## Executing plugin specific function  
@@ -276,9 +280,9 @@ flow.get("foo.bar"); // return 1
 
 #### Key name of default storage
 
-In the case that `file` is not declared but `default` is declared on contextStorage, if a context data is specified like `$file.count`, Node-RED stores the key name in the default storage.
+In the case that `file` is not declared but `default` is declared on contextStorage, if a context data is specified like `#file.count`, Node-RED stores the key name in the default storage.
 In this case, there are two options for storing the key name.
-1. `$file.count` (The whole name that a user specified)
+1. `#file.count` (The whole name that a user specified)
 
 Pros: Name confliction can be avoided.
 
@@ -305,9 +309,9 @@ In [Usage](#usage),
 Currently,`keys()` needs no arguments. How we get all keys in the external storage?  
   
 1. Adding a parameter to `keys()`  
-   `keys("$identifier")` returns all keys in the specified storage.  
-   If `$identifier` is `null` or `undefined`, `keys()` return all keys in the memory context.  
-   If you use a LocalFileSystem plugin as `$file`, `keys("$file")` returns all keys in the LocalFileSystem context.  
+   `keys("#identifier")` returns all keys in the specified storage.  
+   If `#identifier` is `null` or `undefined`, `keys()` return all keys in the memory context.  
+   If you use a LocalFileSystem plugin as `#file`, `keys("#file")` returns all keys in the LocalFileSystem context.  
    * Pros: You can get keys from the specified storage.  You can also get keys from the memory context in the same way as current. i.e. `flow.keys()`
    * Cons: `keys()` usage changes.
 
@@ -360,7 +364,7 @@ It isn't ideal; returning different things under different circumstances is not 
 
 As an aside, *when* we drop support for Node 6, we can wrap the Function node as an async Function so the `await` keyword can be used:
 
-    var value = await flow.get("$.counter");
+    var value = await flow.get("#.counter");
 
 Which gets it back to looking more sensible.
 
