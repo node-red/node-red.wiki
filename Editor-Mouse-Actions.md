@@ -16,5 +16,5 @@
 
 ### Actions to support
 
- - *modifier*-Click-Drag on workspace to pan around
+ - Pan around - propose middle-button click-drag
  - 
