@@ -336,6 +336,8 @@ Currently,`keys()` needs no arguments. How we get all keys in the external stora
 
 ## API Design
 
+<details><summary><b>Previous Discussion</b></summary>
+
 ## Problem: asynchronous access to context.
 
 > NOL: I can't remember if we discussed this previously. But looking at it now, this is a big problem we need to solve now before committing to any particular API. What we have planned will not work in an asynchronous way.
@@ -368,7 +370,6 @@ As an aside, *when* we drop support for Node 6, we can wrap the Function node as
 
 Which gets it back to looking more sensible.
 
-<details><summary><b>Discussion</b></summary>
 > HU:
 If the above proposal is realized, I think that the following count-up codes(Example A) will be changed like Example B to use persistable context in the Function Node.
 Is my understanding correct?
@@ -488,6 +489,78 @@ that helps a user know its for accessing persistent context.
 ***
 
 </details>
+
+### Friday 15th June: Proposal D (or is it E?)
+
+> nol: I have never been fully happy with the proposals. The mix of synchronous and asynchronous do not sit well and it has felt like we are picking the least-worst option. That is not a good place to start when adding a major new feature. My worries are:
+> 1. get/set and getAsync/setAsync - unclear to the user about the difference.
+> 2. the `#foo.bar` key syntax - too much for the user to get wrong to properly use the feature.
+> This brings me to a new proposal for how to expose persistable context.
+
+The goal is to have a single `get`/`set` pair of functions. The problem with the previous proposal was that those functions would *sometimes* return a value and *sometimes* return a Promise. That inconsistency would lead to confusion.
+
+#### Use callbacks not promises
+
+The solution in this proposal is to **not** use Promises, but to use normal Callbacks.
+
+```
+   // Synchronous access (as-is):
+   var foo = flow.get('foo');
+   flow.set('foo', 123);
+
+   // Asynchronous access:
+   flow.get('foo', function(err, value) {
+   });
+
+   flow.set('foo', 123, function(err) {
+   });
+```
+
+That means all existing code continues to work - synchronous access is unchanged. To enable async access, the callback is added. Callbacks are much more user-friendly for novice programmers than Promises are (in my opinion)
+
+In both cases, the callback's first argument is an error object - null if the operation was successful. This is a much cleaner way for a user to 'enable' asynchronous access.
+
+To minimise callback nesting when multiple values need to be retrieved, it could support an array as the key argument:
+
+```
+   // Get multiple
+   flow.get(['foo', 'bar'], function(err, fooValue, barValue) {
+   });
+```
+
+
+#### Supporting multiple context stores
+
+The more I look at the persistable key name `#store.key` - I don't like it. There's too much going on in one string for a new user to understand.
+
+We should also acknowledge that most users won't have multiple context stores.
+
+To specify the context store (if not the default one), an optional extra argument can be provided to give the store name:
+
+```
+   // Asynchronous access to a named store:
+   flow.get('foo', 'redis', function(err, value) {
+   });
+
+   flow.set('foo', 123, 'redis', function(err) {
+   });
+```
+
+
+The rules then become:
+
+1. no callback provided, no store provided : (sync access)use in-memory context
+2. callback provided, no store provided : use default context (which could still be in-memory)
+3. no callback provided, store provided : for a `get` - throw an error. for a `set` - allow it
+4. callback provided, store provided : use specific store
+
+I think that is a clearer thing to understand than trying to explain why keys now have a structure beyond just being the key to store the data under.
+
+#### Exposing persistable context in the TypedInput
+
+The benefit of the `#.foo.bar` syntax was that it could be used with the TypedInput elements with no changes. But this proposal moves away from that sort of syntax.
+
+I am going to work on a design update for the TypedInput in line with this updated proposal. The goal will be to let the user select which store to use from a list.
 
 
 ### ContextStorage Plugin API
