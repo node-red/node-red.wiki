@@ -562,9 +562,10 @@ The benefit of the `#.foo.bar` syntax was that it could be used with the TypedIn
 
 I am going to work on a design update for the TypedInput in line with this updated proposal. The goal will be to let the user select which store to use from a list.
 
-** end of Proposal D **
+**end of Proposal D**
 
---
+***
+
 
 ### ContextStorage Plugin API
 
