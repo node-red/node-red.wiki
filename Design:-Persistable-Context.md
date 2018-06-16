@@ -528,6 +528,10 @@ To minimise callback nesting when multiple values need to be retrieved, it could
    });
 ```
 
+> HN: According to Uchikawa-san's experience on updating core nodes, I think we need this kind of bulk operations.  
+> But this may be the place to use Promise?
+
+> HN: How can we distinguish an error in *foo* and an error in *bar*?  Should *err* (and values) be an array?
 
 #### Supporting multiple context stores
 
@@ -561,6 +565,8 @@ I think that is a clearer thing to understand than trying to explain why keys no
 The benefit of the `#.foo.bar` syntax was that it could be used with the TypedInput elements with no changes. But this proposal moves away from that sort of syntax.
 
 I am going to work on a design update for the TypedInput in line with this updated proposal. The goal will be to let the user select which store to use from a list.
+
+> HN: My concern is how to handle an input specification of TypedInput from nodes implementation.  Do we need a code for checking sync/async access for all TypedInput? Or, always use async access with callback?
 
 **end of Proposal D**
 
