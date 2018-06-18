@@ -566,7 +566,10 @@ The benefit of the `#.foo.bar` syntax was that it could be used with the TypedIn
 
 I am going to work on a design update for the TypedInput in line with this updated proposal. The goal will be to let the user select which store to use from a list.
 
-> HN: My concern is how to handle an input specification of TypedInput from nodes implementation.  Do we need a code for checking sync/async access for all TypedInput? Or, always use async access with callback?
+> HN: My concern is how to handle an input specification of TypedInput from nodes implementation.  Do we need a code for checking sync/async access for all TypedInput? Or, always use async access with callback?  
+
+
+> HU: We need to consider how to handle persistable context in JSONata expression.
 
 **end of Proposal D**
 
