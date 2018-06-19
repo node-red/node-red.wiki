@@ -527,11 +527,18 @@ To minimise callback nesting when multiple values need to be retrieved, it could
    flow.get(['foo', 'bar'], function(err, fooValue, barValue) {
    });
 ```
+<details><summary><b>Discussion</b></summary>
 
 > HN: According to Uchikawa-san's experience on updating core nodes, I think we need this kind of bulk operations.  
 > But this may be the place to use Promise?
+>> HU: I think too. For core nodes and contrib-nodes it might be good to be able to use `Promise`.
+>> 
 
 > HN: How can we distinguish an error in *foo* and an error in *bar*?  Should *err* (and values) be an array?
+>> HU: I think it is good to return an array.
+>> For example, if an error occured in *foo* , [fooError, barValue] is passed to the callback. 
+
+</details>
 
 #### Supporting multiple context stores
 
@@ -566,10 +573,13 @@ The benefit of the `#.foo.bar` syntax was that it could be used with the TypedIn
 
 I am going to work on a design update for the TypedInput in line with this updated proposal. The goal will be to let the user select which store to use from a list.
 
+<details><summary><b>Discussion</b></summary>
+
 > HN: My concern is how to handle an input specification of TypedInput from nodes implementation.  Do we need a code for checking sync/async access for all TypedInput? Or, always use async access with callback?  
 
-
 > HU: We need to consider how to handle persistable context in JSONata expression.
+
+</details>
 
 **end of Proposal D**
 
