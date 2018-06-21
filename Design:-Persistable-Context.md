@@ -619,6 +619,21 @@ So what do you think about the following context APIs?
    node.context().flow.set(key, value, store); // return Promise<>
 ```
 
+> NOL: There is also the `RED.util.evaluateNodeProperty` utility function to consider - (call it API 1.5 in your good summary of the APIs we're looking at). Most nodes that use the TypedInput will be using that function rather than accessing context directly.
+
+> The updates I've made to allow the Store to be provided in the TypedInput works by encoding the selection into the value - we have to do this because we can't rely on nodes adding another property to hold the store selection. So if the user sets a TypedInput to: `[flow.][foo   ][redis]`, the resulting property is set to `#:redis::foo` (The syntax may change again, but I've used a similar syntax to the previous proposal, but it can be a bit more complicated to reduce chance of clash as we don't require the user to know the syntax and type it themselves.)
+
+> This means `RED.util.evaluateNodeProperty` will still receive that property and need to do the right thing. For the same reasons as the Function node's get/set functions, we can't update that sometimes return a Promise - as that will break existing code in an unexpected way. I think this API should follow the optional callback approach we have for the Function node.
+
+> It currently has a signature of `function evaluateNodeProperty(value, type, node, msg)`. It should be updated to take a 5th argument - `callback`. Then the same rules apply as for Function node.
+
+> For the `node.context()` API, I think we have the same problem; sometimes returning a Promise and sometimes returning a value. I think we have to follow the callback pattern.
+
+> The `Context Plugin` API is brand new - we're not extending an existing API. But it does need to provide both sync and async access. If we use promises for async access, then the api will need to provide separate `get/set` and `getAsync/setAsync` functions to distinguish them. The callback approach would be cleaner as it's back to a single `get/set` pair of functions.
+
+> *** Caching *** : most users will not be using persistable context because they want to have multiple node-red runtimes sharing a store. They will just want their data saved over restarts. I think we can do a lot to make it easier to adopt if we build in optional `caching` behaviour. This would be in the layer above the context plugin - if the plugin's configuration has `cache=true` set, then context will preload the contents into memory. It can then offer synchronous access to its contents (with saves/flushes being done in the background). That will allow all single-user systems to benefit from persistable context without having to modify their code at all.
+
+
 </details>
 
 **end of Proposal D**
