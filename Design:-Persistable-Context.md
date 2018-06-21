@@ -579,12 +579,51 @@ I am going to work on a design update for the TypedInput in line with this updat
 
 > HU: We need to consider how to handle persistable context in JSONata expression.
 
+> HU: I would like to make sure what API we should define for persistable context.  
+I think there are three APIs. the APIs are followings.
+```
+++++++++                            +++++++++++++++                            +++++++++++                              +++++++++++
++      + -------------------------> +             + -------------------------> +         + ---------------------------->+ Context +
++ User +    1.Function node API?    +Function node+      2.Context API?        + Context +  3.ContextStorage Plugin API + Storage +
++      + <------------------------- +             + <------------------------- +         +<---------------------------- + Plugin  +
+++++++++                            +++++++++++++++                            +++++++++++                              +++++++++++
+```
+Please correct me if these API names are wrong.
+
+1. Function node API  
+   The Function node API is used by a user who edits Function node.  
+   It will be defined based on Proposal D.  
+
+2. Context API  
+   The Context API is used by the core or contrib nodes that need to use context.  
+   So Node-RED contributor or contrib node developer may use it.  
+
+3. ContextStorage Plugin API  
+   The ContextStorage Plugin API is used by the context object in Node-RED runtime.  
+   So Node-RED contributor or plugin developer may use it.  
+   It was defined based on [bellow section](#contextstorage-plugin-api).  
+
+I would like to discuss whether 2.Context API should be also defined based on Proposal D.  
+Because I think that it may be better to return Promise in the situation where the node handle persistable context.  
+If it only use Callback, code of the nodes may get complicated like Callback hell.  
+(Maybe it actually does not get complicated and I just don't know...)  
+
+So what do you think about the following context APIs?
+```
+   // Synchronous access (as-is):
+   node.context().flow.get(key);
+   node.context().flow.set(key, value);
+
+   // Asynchronous access:
+   node.context().flow.get(key, store); // return Promise<value>
+   node.context().flow.set(key, value, store); // return Promise<>
+```
+
 </details>
 
 **end of Proposal D**
 
 ***
-
 
 ### ContextStorage Plugin API
 
