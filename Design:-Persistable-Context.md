@@ -531,12 +531,23 @@ To minimise callback nesting when multiple values need to be retrieved, it could
 
 > HN: According to Uchikawa-san's experience on updating core nodes, I think we need this kind of bulk operations.  
 > But this may be the place to use Promise?
->> HU: I think too. For core nodes and contrib-nodes it might be good to be able to use `Promise`.
+>> ~~HU: I think too. For core nodes and contrib-nodes it might be good to be able to use `Promise`.~~
 
 > HN: How can we distinguish an error in *foo* and an error in *bar*?  Should *err* (and values) be an array?
->> ~~HU: I think it is good to return an array.~~
->> ~~For example, if an error occured in *foo* , [fooError, barValue] is passed to the callback.~~
->> I thought that error-first callback style is common and better.
+>> HU: ~~I think it is good to return an array.~~
+>> ~~For example, if an error occured in *foo* , [fooError, barValue] is passed to the callback.~~  
+>> I thought that error-first callback style is common and better.  
+>>  
+>> I think it is better to pass an array of values to the callback when many values need to be retrieved.
+>> If it is implemented, should we also implemented same it for synchronous access to memory context?
+```
+   // Get multiple
+   flow.get(['foo', 'bar', ...], function(err, [fooValue, barValue, ...]) {
+   });
+   //In case of `set()`, if `key.length !== value.length`, throw an Error.
+   flow.set(['foo', 'bar', ...], [fooValue, barValue, ...], function(err) {
+   });
+```
 
 </details>
 
