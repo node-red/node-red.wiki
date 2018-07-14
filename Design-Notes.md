@@ -15,6 +15,7 @@ These design notes cover areas being actively worked on.
 * [[Design: Platform Specific Nodes]]
 * [[Design: Runnable Project]]
 * [[Design: Node Messaging API]]
+* [[Design: API Token management]]
 
 #### Future
 
