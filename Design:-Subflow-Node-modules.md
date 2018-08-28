@@ -4,6 +4,8 @@ The goal of this feature is to allow a subflow to be packaged as an installable 
 
 It will appear in the palette in the same way as any regular node; the end-user will not need to know the node is implemented as a subflow.
 
+Node-RED Nodegen should be updated to supported creating such a module.
+
 Topics this design must cover:
 
  - how the runtime registry knows a module provides a subflow type node
