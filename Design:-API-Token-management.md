@@ -32,3 +32,9 @@ The scope is used to specify which access permissions is granted to the specifie
 * The verify process for access token is implemented in the exisiting session token functions in `red/api/auth/tokens.js`. This means that we should NOT change the other functions.
 * If same access tokens are defined in `apiAccessTokens` property in `settings.js` file, the only last access token is active. This means that scope properties are NOT merged.
 * If the specified access token is same to a session token, the specified access token is active but the session token is NOT active.
+
+---
+
+Comments:
+
+ - NOL: The `apiAccessTokens` setting should be under `adminAuth`. I suggest `adminAuth.tokens`
