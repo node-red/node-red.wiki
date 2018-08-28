@@ -38,3 +38,20 @@ The scope is used to specify which access permissions is granted to the specifie
 Comments:
 
  - NOL: The `apiAccessTokens` setting should be under `adminAuth`. I suggest `adminAuth.tokens`
+ - HNK: If we adopt your suggestion, we have to write the following code as an adminAuth object because users usually use not only API token feature together but also user authentication feature.
+
+   ```Javascript
+    adminAuth: Object.assign(require('node-red-auth-github')({
+        clientID: GITHUB_CLIENT_ID,
+        clientSecret: GITHUB_CLIENT_SECRET,
+        baseURL: "http://localhost:1880/",
+        users: [
+           { username: "knolleary",permissions: ["*"]}
+        ]
+    }), {
+        apiAccessTokens: [
+            { token: XXXXXX, user: "root", scope: ['*'] }
+        ]
+    })
+   ``` 
+     I think it is not convenient for users to define the above adminAuth object. Please give me your comments or advices.
