@@ -2,9 +2,9 @@ _This is a work in progress. Do **not** start implementing anything without disc
 
 We have seen a growing number of users who are inserting JavaScript into global context so it can be readily reused amongst the Function nodes in a flow. This is not a great developer experience and something we could improve.
 
-The basic concept of this feature is to introduce a new Function Library (from here on referred to as `func-lib` to save typing... not necessarily the final name) configuration node. This would be a node that can hold common code accessible to regular Function nodes.
+The basic concept of this feature is to introduce a new Function Library configuration node (from here on referred to as `func-lib` to save typing... not necessarily the final name)  This would be a node that can hold common code accessible to regular Function nodes.
 
-Some initial ideas:
+Some initial thoughts:
 
  - each func-lib node contains some code. It should be structured as a node module - so it declares the functions/members it exports. It has a mandatory name field.
  - a function node can then `require` the module by its name - just as you would in node.js code. Whether this is done by introducing the `require` keyword needs thinking about. Maybe something like `node.require()` to reduce confusion over the top-level `require`.
