@@ -16,6 +16,8 @@ These design notes cover areas being actively worked on.
 * [[Design: Runnable Project]]
 * [[Design: Node Messaging API]]
 * [[Design: API Token management]]
+* [[Design: Subflow Instance properties]]
+* [[Design: Function Library node]]
 
 #### Future
 
