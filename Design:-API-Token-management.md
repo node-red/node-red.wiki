@@ -55,3 +55,17 @@ Comments:
     })
    ``` 
      I think it is not convenient for users to define the above adminAuth object. Please give me your comments or advices.
+ - NOL: Good point; that doesn't look good, but I think we can find a cleaner way. Currently we allow external modules by doing:
+
+        adminAuth: require('node-red-auth-github')({ ... })
+
+    That sets the entire `adminAuth` settings. We could add support for something like the following to give us space to have additional settings:
+
+        adminAuth: {
+            module: require('node-red-auth-github')({ ... })
+            tokens: [
+               ...
+            ]
+        }
+
+    
