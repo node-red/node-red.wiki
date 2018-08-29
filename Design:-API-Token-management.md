@@ -6,17 +6,23 @@ With the introduction of strategy-based auth, it is much harder to automate acce
 
 
 ## Configuration
-The `apiAccessTokens` propety in `settings.js` can used to add the setting-defined accessToken.
+The `adminAuth.tokens` property in `settings.js` can used to add the setting-defined access tokens.
+If you would like to use not only this access token feature but also a Node-RED plugin module for authenticatiing users such as `node-red-auth-github`, you can define the module in `adminAuth.module` property.
 
 ```Javascript
-apiAccessTokens: [
-    // you can add multiple access tokens
-    {
-        token: "0123456789abcdefghijk",  // access token
-        user: "root",                    // user
-        scope: ["*"]                     // scope
-    }
-]
+adminAuth: {
+    module: require('node-red-auth-github')({
+        ...
+    }),
+    tokens: [
+        // you can add multiple access tokens
+        {
+            token: "0123456789abcdefghijk",  // access token
+            user: "root",                    // user
+            scope: ["*"]                     // scope
+        }
+    ]
+}
 ```
 
 * **acccess token**
@@ -30,8 +36,9 @@ The scope is used to specify which access permissions is granted to the specifie
 
 ## Behaver/Implementation
 * The verify process for access token is implemented in the exisiting session token functions in `red/api/auth/tokens.js`. This means that we should NOT change the other functions.
-* If same access tokens are defined in `apiAccessTokens` property in `settings.js` file, the only last access token is active. This means that scope properties are NOT merged.
+* If same access tokens are defined in `adminAuth.tokens` property in `settings.js` file, the only last access token is active. This means that scope properties are NOT merged.
 * If the specified access token is same to a session token, the specified access token is active but the session token is NOT active.
+* If a user define `module` property and `type`, `strategy` or `users` properties in `adminAuth`, Node-RED overwrites `type`, `strategy` and `users` properties in `adminAuth` with an object in `module` property.
 
 ---
 
@@ -67,5 +74,6 @@ Comments:
                ...
             ]
         }
+ - HNK: LGTM. I updated this wiki based on the above comments.
 
     
