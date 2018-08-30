@@ -8,9 +8,9 @@ The basic usability of the `$(ENV_VAR)` approach has issues. It can only be used
  - [x] [Add envvar as option to TypedInput](#1-add-envvar-as-option-to-typedinput) (_in 0.19_)
  - [ ] [Project Settings](#2-project-settings)
  - [ ] [Subflow Instance Properties](#3-subflow-instance-properties)
- - [x] [Compound Env Vars](#4-compound-env-vars) (_in 0.19 branch_)
+ - [x] [Compound Env Vars](#4-compound-env-vars) (_in 0.19_)
  - [x] [JSONata support for env vars](#5-jsonata-support-for-env-vars) (_in 0.19_)
- - [ ] [Function node access](#6-function-node-access)
+ - [x] [Function node access](#6-function-node-access) (_in dev branch for 0.20_)
 
 ### 0. Update existing env var syntax
 
@@ -78,6 +78,8 @@ We'll add a new function to our JSONata setup to allow env vars to be retrieved:
     $env('ENV_VAR')
 
 ### 6. Function node access
+
+_In dev branch for 0.20 release_
 
 Currently the only way to access env vars in a Function node is to either:
 
