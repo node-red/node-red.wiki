@@ -24,6 +24,7 @@ These design notes cover areas being actively worked on.
 
 These design notes cover areas for the future - either as part of the 1.0 roadmap or beyond.
 
+* [[Design: Editor UI Customisation]]
 * [[Design: Library Sidebar]]
 * [[Design: Node module lifecycle]]
 * [[Design: Usage telemetry]]
