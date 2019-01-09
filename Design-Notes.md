@@ -20,6 +20,7 @@ These design notes cover areas being actively worked on.
 * [[Design: Subflow Node modules]]
 * [[Design: Function Library node]]
 * [[Design: Dynamic MQTT node]]
+* [[Design: adminAuth User Management]]
 
 #### Future
 
