@@ -9,6 +9,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 These design notes cover areas being actively worked on.
 
 * [[Design: Runtime/Editor Split]]
+* [[Design: Subflow Enhancements]]
 * [[Design: Persistable Context]]
 * [[Design: Using environment variables]]
 * [[Design: msg.parts - description of usage]]
@@ -21,6 +22,7 @@ These design notes cover areas being actively worked on.
 * [[Design: Function Library node]]
 * [[Design: Dynamic MQTT node]]
 * [[Design: adminAuth User Management]]
+* [[Design: Flow Linter]]
 
 #### Future
 
