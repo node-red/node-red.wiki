@@ -16,9 +16,10 @@ This is an overview of UI testing framework.
 
 # Usage
 ## Install
-Follow the steps of how to get started for developers so that the components for running UI test are installed.
-
-*  https://github.com/node-red/node-red#developers
+* Follow the steps of how to get started for developers.
+  *  https://github.com/node-red/node-red#developers
+* Run the following command.
+  * npm install chromedriver@2
 
 ## Run
 
