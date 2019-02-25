@@ -25,7 +25,7 @@ These design notes cover areas being actively worked on.
 * [[Design: Subflow Instance properties]]
 * [[Design: Subflow Node modules]]
 * [[Design: Function Library node]]
-* [[Design: Dynamic MQTT node]]
+* ~~[[Design: Dynamic MQTT node]]~~
 * [[Design: adminAuth User Management]]
 * [[Design: Flow Linter]]
 
