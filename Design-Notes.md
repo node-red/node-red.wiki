@@ -1,3 +1,8 @@
+**February 2019** - we are migrating away from this wiki to the [node-red/designs](https://github.com/node-red/designs) repository. Please do not add any new designs to the wiki without first checking with @knolleary.
+
+---
+ 
+
 *Design Notes* are working documents where thoughts are fleshed out on different potential features. They are a space to think through on 'paper' how a feature may work.
 
 They are not end-user documentation. They are not commitments to deliver a particular feature. 
