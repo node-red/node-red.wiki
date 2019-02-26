@@ -16,17 +16,17 @@ These design notes cover areas being actively worked on.
 * [[Design: Runtime/Editor Split]]
 * [[Design: Subflow Enhancements]]
 * [[Design: Persistable Context]]
-* [[Design: Using environment variables]]
+* ~~[[Design: Using environment variables]]~~
 * [[Design: msg.parts - description of usage]]
 * [[Design: Platform Specific Nodes]]
 * [[Design: Runnable Project]]
 * [[Design: Node Messaging API]]
 * [[Design: API Token management]]
 * [[Design: Subflow Instance properties]]
-* [[Design: Subflow Node modules]]
-* [[Design: Function Library node]]
+* ~~[[Design: Subflow Node modules]]~~
+* ~~[[Design: Function Library node]]~~
 * ~~[[Design: Dynamic MQTT node]]~~
-* [[Design: adminAuth User Management]]
+* ~~[[Design: adminAuth User Management]]~~
 * [[Design: Flow Linter]]
 
 #### Future
