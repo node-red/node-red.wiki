@@ -19,7 +19,6 @@ These design notes cover areas being actively worked on.
 * [[Design: Platform Specific Nodes]]
 * ~~[[Design: Runnable Project]]~~
 * ~~[[Design: Node Messaging API]]~~
-
 * ~~[[Design: Subflow Node modules]]~~
 * ~~[[Design: Function Library node]]~~
 * ~~[[Design: Dynamic MQTT node]]~~
