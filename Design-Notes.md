@@ -13,7 +13,7 @@ They are not end-user documentation. They are not commitments to deliver a parti
 
 These design notes cover areas being actively worked on.
 
-* [[Design: Subflow Enhancements]]
+* ~~[[Design: Subflow Enhancements]]~~
 * ~~[[Design: Using environment variables]]~~
 * [[Design: msg.parts - description of usage]]
 * [[Design: Platform Specific Nodes]]
