@@ -77,6 +77,8 @@ We'll add a new function to our JSONata setup to allow env vars to be retrieved:
 
     $env('ENV_VAR')
 
+** NB from NR user: This was not implemented as planned. Use `$globalContext('ENV_VAR')` instead. [Source](https://github.com/node-red/cookbook.nodered.org/wiki/JSONata-Recipes)
+
 ### 6. Function node access
 
 _In dev branch for 0.20 release_
