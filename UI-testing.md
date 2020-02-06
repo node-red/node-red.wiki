@@ -18,8 +18,8 @@ This is an overview of UI testing framework.
 ## Install
 * Follow the steps of how to get started for developers.
   *  https://github.com/node-red/node-red#developers
-* Run the following command.
-  * npm install chromedriver@2
+* Run the following script.
+  * scripts/install-ui-test-dependencies.sh
 
 ## Run
 
@@ -36,6 +36,13 @@ grunt test-ui --non-headless
 * Runs tests without building (this is useful from the second time).
 ```
 grunt webdriver [--non-headless]
+```
+
+* Run tests on BrowserStack (set BrowserStack credentials to environment variables before executing test).
+```
+BROWSERSTACK_USERNAME=<user name>
+BROWSERSTACK_ACCESS_KEY=<accesss key>
+grunt test-ui --browserstack
 ```
 
 # Components
