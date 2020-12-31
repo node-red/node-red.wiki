@@ -1,4 +1,4 @@
-# Translationrules en-US/de
+= Translationrules en-US/de =
 
 Bei der Übersetzung ins Deutsche sollen folgende Regeln (ggf. in absteigender Priorität) gelten:<br/>
 For the translation to german there should apply the following rules:
