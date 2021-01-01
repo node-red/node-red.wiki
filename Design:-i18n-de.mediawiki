@@ -2,6 +2,9 @@
 Bei der Übersetzung ins Deutsche sollen folgende Regeln (ggf. in absteigender Priorität) gelten:<br/>
 For the translation to german there should apply the following rules:
 
+# Zielgruppe (Niveau der Übersetung) ist der computertechnisch erfahrene Endbenutzer, der aber nicht Informatik studiert hat und der auch kein IT-Entwickler ist. (The target group (level of translation) is the end user experienced in computer technology, but who has not studied computer science and is also not an IT developer.)
+#* Es kann davon ausgegangen werden, dass er gängige IT-Begriffe und -Vorgänge und deren Bedeutung kennt (z.B. Download, Upload, Speichern, ...), sodass diese nicht weiter erläutert werden müssen. (It can be assumed that he knows common IT terms and processes and their meaning (e.g. download, upload, save, ...) so that they do not have to be explained further.)
+#* IT-Spezialistenwissen sollte dagegen ausführlicher umschrieben werden (z.B. Node-RED- und Git-Begriffe). (IT specialist knowledge, however, should be described in more detail (e.g. Node-RED and Git terms))
 # Begriffe sollen möglichst einheitlich übersetzt werden, soweit möglich/sinnvoll (Terms should be consistent translated as possible/sensible). Siehe/see dictionary /editor-client/locales/de/dictionary.csv
 # Zweifelsfälle in der deutschen Gemeinschaft besprechen und von ihr Reviews durchführen lassen (Discuss cases of doubt in the german cummunity and let them do reviews): [https://node-red.slack.com/archives/CK09P5RHR Slack-channel i18n-de]
 # Eigennamen werden 1:1 übernommen (Proper names will overtaken 1:1). Beispiele/Examples:
