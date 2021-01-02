@@ -228,3 +228,7 @@ indicate which files you are planning to tackle so we don't duplicate effort.
 |nodes/core/storage/65-redisout.js         | done         |
 |nodes/core/storage/66-mongodb.html        | done         |
 |nodes/core/storage/66-mongodb.js          | done         |
+
+## Language specific Topics
+
+* [[Design: i18n-de]] (german)
